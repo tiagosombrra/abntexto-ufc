@@ -26,7 +26,7 @@ from requalify_current_runtime_72 import (
 )
 
 from ufc_v310_candidate_scope import (
-    UFC_R08_CLASS_BLOB, verify_ufc_r08_runtime, self_test as test_ufc_r08_identity,
+    UFC_DEVELOPMENT_IDENTITIES, verify_ufc_candidate_runtime, self_test as test_ufc_candidate_identity,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,9 +53,9 @@ IMMUTABLE_API_BLOBS = {
 def verify_current_class_scope() -> str:
     """Require an explicit runtime identity and immutable historical API bytes."""
     class_blob = git("rev-parse", "HEAD:abntexto-ufc.cls")
-    test_ufc_r08_identity()
-    if class_blob == UFC_R08_CLASS_BLOB:
-        verify_ufc_r08_runtime(ROOT)
+    test_ufc_candidate_identity()
+    if class_blob in UFC_DEVELOPMENT_IDENTITIES:
+        verify_ufc_candidate_runtime(ROOT)
     else:
         require(class_blob == ARCHIVED_CLASS_BLOB,
                 "Source-bound runtime/API Git blob changed: abntexto-ufc.cls")

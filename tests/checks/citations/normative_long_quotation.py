@@ -24,13 +24,20 @@ if str(TOOLS) not in sys.path:
 
 from repository_paths import standard_file
 
+from locator_scope import verify_locator_scope
 from normative_full import load_full_contract
 from pdf_measurement import PDFMeasurementError, bbox_pages, normalize, typography_runs
 
 SCENARIO = standard_file("long-quotation-scenario.json")
 LOCATOR_AUDIT = standard_file("locator-audit-citations.json")
 VALIDATION_POLICY = standard_file("validation-reference-policy.json")
-RULESET_ID = "citations.direct-long"
+LOCATOR_RULESETS = {
+    "quotation.long.block": "citations.direct-long-long-block",
+    "quotation.long.indent.left": "citations.direct-long-long-block",
+    "quotation.long.font.size": "citations.direct-long-long-font-size",
+    "quotation.long.line-spacing": "citations.direct-long-long-block",
+    "quotation.long.quotation-marks": "citations.direct-long-long-block"
+}
 RULE_IDS = [
     "quotation.long.block",
     "quotation.long.indent.left",
@@ -120,25 +127,15 @@ def main() -> None:
         scenario.get("schema_version") != 1
 
         or scenario.get("component") != "long-quotation"
-        or scenario.get("locator_ruleset") != RULESET_ID
     ):
         fail("invalid scenario schema/component/ruleset")
     if policy.get("schema_version") != 2:
         fail("invalid validation policy schema")
 
-    locator_matches = [
-        item
-        for item in locator.get("rulesets", [])
-        if isinstance(item, dict) and item.get("id") == RULESET_ID
-    ]
-    if len(locator_matches) != 1:
-        fail(f"locator ruleset drift: found {len(locator_matches)} matches")
-    locator_rules = locator_matches[0].get("rule_ids")
-    if locator_rules != RULE_IDS or scenario.get("rules") != RULE_IDS:
-        fail(
-            f"long quotation scope drift: locator={locator_rules} "
-            f"scenario={scenario.get('rules')}"
-        )
+    try:
+        verify_locator_scope(scenario, locator, LOCATOR_RULESETS, RULE_IDS)
+    except ValueError as exc:
+        fail(str(exc))
 
     contract = load_full_contract()
     rules = {rule["id"]: rule for rule in contract["rules"]}
@@ -183,7 +180,7 @@ def main() -> None:
 
     for rule_id in RULE_IDS:
         if selected[rule_id]["applicability"].get("min_lines") != min_lines:
-            fail(f"min_lines applicability drift across {RULESET_ID}")
+            fail("min_lines applicability drift across long quotation rules")
     if (
         min_lines != 4
         or left_indent_mm != 40.0

@@ -1193,13 +1193,17 @@
   \hrule width 5cm
   \kern 3pt
 }
+\newlength{\ufcFootnoteMarkWidth}
 \long\def\@makefntext#1{%
   \parindent=0pt
   \abntsmall\singlesp
-  \hangindent=2cm
+  % Measure the unlinked superscript; keep the visible mark in the top-level
+  % hbox recognized by the LaTeX footnote-tagging patcher.
+  \settowidth{\ufcFootnoteMarkWidth}{\@textsuperscript{\normalfont\@thefnmark}\enspace}%
+  \hangindent=\ufcFootnoteMarkWidth
   \hangafter=1
   \noindent
-  \hbox to 2cm{\hss\@makefnmark\enspace}#1%
+  \hbox to \ufcFootnoteMarkWidth{\@makefnmark\enspace\hss}#1%
 }
 \makeatother
 
@@ -2798,16 +2802,11 @@
 \def\printlegendbox{\hfil\vtop{%
   \leavevmode\targetlegend
   \ufcArticleLegendFont
-  \setbox0=\hbox{{\legendlabel}\savedlegend}%
-  \dimen@=\legendmaxwidth\relax
-  \ifdim\savedplacewidth<\dimen@
-    \dimen@=\savedplacewidth
-  \fi
-  \ifdim\wd0>\dimen@
-    \hsize=\dimen@
-  \else
-    \hsize=\wd0
-  \fi
+  % The centered box has the object's width, not its title's natural width.
+  % In multiplace, the outer title precedes the group measurement.
+  \hsize=\savedplacewidth
+  \ifdim\hsize=0pt \hsize=\linewidth \fi
+  \ifdim\hsize>\linewidth \hsize=\linewidth \fi
   \normalsize\singlesp
   \ufcArticleLegendFont
   \ufcObjectLegendHook

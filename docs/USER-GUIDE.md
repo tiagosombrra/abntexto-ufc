@@ -423,6 +423,12 @@ Use os ambientes matemáticos normais do LaTeX:
 
 Referencie a equação com `\ref{eq:media}` quando ela precisar ser identificada no texto.
 
+As expressões destacadas são centralizadas por padrão. Para alinhá-las à
+esquerda, use a opção nativa do LaTeX `\documentclass[fleqn]{abntexto-ufc}`
+e, se necessário, ajuste `\mathindent` no preâmbulo. A numeração permanece à
+direita, entre parênteses; o alinhamento da expressão não altera essa regra.
+A opção também se aplica a ambientes matemáticos do `amsmath`.
+
 ## Elementos pós-textuais
 
 ### Referências

@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 # Shared pin applies only to a fresh unreleased UFC-629 development run.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "ci"))
 from ufc_v310_candidate_scope import (
-    UFC_R08_CLASS_BLOB, UFC_R08_EVIDENCE_SCOPE, verify_ufc_r08_runtime,
-    self_test as test_ufc_r08_identity,
+    UFC_DEVELOPMENT_IDENTITIES, verify_ufc_candidate_runtime,
+    self_test as test_ufc_candidate_identity,
 )
 
 # Development evidence must never overwrite R8.1 historical approval receipts.
@@ -56,7 +56,7 @@ def development_event_allowed(scope, event, ref):
 
 
 def self_test():
-    test_ufc_r08_identity()
+    test_ufc_candidate_identity()
     cases = (
         ("development", "pull_request", "refs/pull/625/merge", True),
         ("development", "push", "refs/heads/main", True),
@@ -207,11 +207,10 @@ def prepare():
             require(class_at_commit in (
                 BASELINE_DEVELOPMENT_CLASS_BLOB,
                 ISSUE598_DEVELOPMENT_CLASS_BLOB,
-                UFC_R08_CLASS_BLOB,
+                *UFC_DEVELOPMENT_IDENTITIES,
             ), "Development PDF/A source class changed; requalification required")
-            if class_at_commit == UFC_R08_CLASS_BLOB:
-                verify_ufc_r08_runtime(pathlib.Path.cwd())
-                manifest["development_class_evidence"] = UFC_R08_EVIDENCE_SCOPE
+            if class_at_commit in UFC_DEVELOPMENT_IDENTITIES:
+                manifest["development_class_evidence"] = verify_ufc_candidate_runtime(pathlib.Path.cwd())
             else:
                 manifest["development_class_evidence"] = (
                     "ISSUE598_R5_DIFFERENTIAL_972_PAGES"
