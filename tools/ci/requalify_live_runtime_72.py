@@ -21,8 +21,12 @@ import urllib.request
 # Support direct CLI execution and package imports from repository CI preflights.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from requalify_current_runtime_72 import (
-    CLASS_BLOB, GROUP_COUNTS, OPTIONAL, PROOFS,
+    CLASS_BLOB as ARCHIVED_CLASS_BLOB, GROUP_COUNTS, OPTIONAL, PROOFS,
     canonical_groups, git, positive_pair, require, scoped_row,
+)
+
+from ufc_v310_candidate_scope import (
+    UFC_R08_CLASS_BLOB, verify_ufc_r08_runtime, self_test as test_ufc_r08_identity,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,13 +50,21 @@ IMMUTABLE_API_BLOBS = {
 }
 
 
-def verify_current_class_scope() -> None:
-    """Require exact reviewed runtime/API bytes even after a protected squash merge."""
-    protected = {"abntexto-ufc.cls": CLASS_BLOB, **IMMUTABLE_API_BLOBS}
+def verify_current_class_scope() -> str:
+    """Require an explicit runtime identity and immutable historical API bytes."""
+    class_blob = git("rev-parse", "HEAD:abntexto-ufc.cls")
+    test_ufc_r08_identity()
+    if class_blob == UFC_R08_CLASS_BLOB:
+        verify_ufc_r08_runtime(ROOT)
+    else:
+        require(class_blob == ARCHIVED_CLASS_BLOB,
+                "Source-bound runtime/API Git blob changed: abntexto-ufc.cls")
+    protected = {"abntexto-ufc.cls": class_blob, **IMMUTABLE_API_BLOBS}
     for path, expected_blob in protected.items():
         require(git("rev-parse", "HEAD:" + path) == expected_blob and
                 git("hash-object", path) == expected_blob,
                 "Source-bound runtime/API Git blob changed: " + path)
+    return class_blob
 
 
 
@@ -225,7 +237,7 @@ def build(sources: dict[str, CurrentArtifact], run_id: str, sha: str) -> dict:
         "issue": 624,
         "scope": "FRESH_CURRENT_RUN_BOUNDED_PDF_EVIDENCE",
         "source_sha": sha,
-        "class_git_blob": CLASS_BLOB,
+        "class_git_blob": verify_current_class_scope(),
         "producer_workflow_run_id": int(run_id),
         "summary": {
             "identifiers": len(entries),
