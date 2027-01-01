@@ -21,6 +21,7 @@
   examiner-2-institution = {Instituição Externa},
   epigraph-author = {Autor de exemplo},
   catalog-card = false,
+  tables = tabularray,
   coat-of-arms = true
 }
 
@@ -44,21 +45,32 @@
 
 \textual
 \section{Introdução}
-Texto de teste da seção textual.
+Texto de teste da seção textual. A Figura~\ref{fig:thesis-audit} e a
+Tabela~\ref{tab:thesis-audit} apresentam os objetos deste teste.
 
-\begin{figure}[h]
+\legend{figure}{Figura de teste}
+\ufcSource{Elaboração própria.}
+\label{fig:thesis-audit}
+\begin{ufcobject}[here]
   \centering
-  \rule{4cm}{2cm}
-  \caption{Figura de teste}
-\end{figure}
+  \rule{6cm}{2cm}
+\end{ufcobject}
 
 \begin{table}[h]
   \centering
-  \caption{Tabela de teste}
-  \begin{tabular}{cc}
+  \begin{tallabnttblr}
+  [
+    caption={Tabela de teste},
+    label={tab:thesis-audit},
+    remark{Fonte}={Elaboração própria.},
+  ]
+  {width=65mm,colspec={X[l] X[l]}}
+    \toprule
     A & B \\
-    1 & 2
-  \end{tabular}
+    \midrule
+    1 & 2 \\
+    \bottomrule
+  \end{tallabnttblr}
 \end{table}
 
 \section{Conclusão}

@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[3]
 ARTIFACTS = ROOT / "artifacts" / "pdf-metadata-outline"
@@ -92,7 +93,9 @@ def run(args: list[str], path: Path, *, cwd: Path = ROOT) -> str:
 
 def check_fields(info: dict[str, str], xmp: str, outlines: str, text: str,
                  attachments: list[bytes], title: str, author: str,
-                 section: str, anonymous: bool) -> list[str]:
+                 section: str, anonymous: bool,
+                 creators: tuple[str, ...] = (),
+                 excluded_metadata: tuple[str, ...] = ()) -> list[str]:
     """Return strict real-PDF findings, with privacy-negative controls."""
     errors = []
     if info.get("Title", "").strip() != title:
@@ -117,7 +120,19 @@ def check_fields(info: dict[str, str], xmp: str, outlines: str, text: str,
     else:
         if info.get("Author", "").strip() != author:
             errors.append("pdf.info.author")
-        if author not in xmp:
+        if creators:
+            ns = {"dc": "http://purl.org/dc/elements/1.1/",
+                  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"}
+            try:
+                actual = tuple(n.text or "" for n in ET.fromstring(xmp).findall(
+                    ".//dc:creator/rdf:Seq/rdf:li", ns))
+            except ET.ParseError:
+                actual = ()
+            if actual != creators:
+                errors.append("pdf.xmp.article_creators")
+            if any(token in xmp or token in str(info) for token in excluded_metadata):
+                errors.append("pdf.article_unrelated_metadata")
+        elif author not in xmp:
             errors.append("pdf.xmp.author")
     return sorted(set(errors))
 
@@ -169,12 +184,34 @@ def selftest() -> None:
     ]
     if any(not problems for problems in checks):
         raise AssertionError("missing negative control: at least one mutant passed")
+    names = ("First Author", "Second Author")
+    xmp = ('<root xmlns:dc="http://purl.org/dc/elements/1.1/" '
+           'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+           '<dc:title>PUBLIC-TITLE</dc:title><dc:creator><rdf:Seq>'
+           '<rdf:li>First Author</rdf:li><rdf:li>Second Author</rdf:li>'
+           '</rdf:Seq></dc:creator></root>')
+    fields = {"Title": title, "Author": ", ".join(names)}
+    def article_errors(info, xml):
+        return check_fields(info, xml, section, "", [], title,
+                            ", ".join(names), section, False, names, ("AFFILIATION",))
+    if article_errors(fields, xmp):
+        raise AssertionError("valid registered author metadata rejected")
+    article_checks = [
+        article_errors({"Title": title, "Author": names[0]}, xmp),
+        article_errors(fields, xmp.replace("<rdf:li>Second Author</rdf:li>", "")),
+        article_errors(fields, xmp.replace("Second Author", "AFFILIATION")),
+        article_errors(fields, xmp.replace("First Author", "Second Author")),
+    ]
+    if any(not problems for problems in article_checks):
+        raise AssertionError("registered author mutation accepted")
+    checks.extend(article_checks)
     verify_outline_stdout_isolated()
     print(f"PDFINFO-NEGATIVE-CONTROLS status=PASS mutants={len(checks)}")
 
 
 def inspect(profile: str, locale: str, work: Path, source: Path,
-            title: str, author: str, section: str, commit: str) -> dict:
+            title: str, author: str, section: str, commit: str, creators: tuple[str, ...] = (),
+            excluded_metadata: tuple[str, ...] = ()) -> dict:
     """Check the actual PDF Info, XMP, outline and embedded attachment bytes."""
     pdf = work / (source.stem + ".pdf")
     meta_output = run(["pdfinfo", str(pdf)], work / f"{source.stem}-pdfinfo.stdout")
@@ -192,7 +229,8 @@ def inspect(profile: str, locale: str, work: Path, source: Path,
     attachments = [p.read_bytes() for p in attachment_dir.iterdir() if p.is_file()]
     errors = check_fields(info, xmp, outline, text, attachments,
                           title, author, section,
-                          profile == "anonymized-research-project")
+                          profile == "anonymized-research-project",
+                          creators, excluded_metadata)
     receipt = {
         "profile": profile, "locale": locale,
         "source_commit_sha": commit,
@@ -243,6 +281,38 @@ def main() -> int:
         print(f"PDFINFO-EVIDENCE profile={profile} locale={a.locale} "
               f"status={result['status']} findings={result['failures']}",
               flush=True)
+    # Registered author list is authoritative for the opt-in article route.
+    # Exercise both registration-only and stale legacy author metadata.
+    for include_legacy in (False, True):
+        source_text, title, legacy, section = fixture("scientific-article", a.locale)
+        names = (f"PDFINFO-FIRST-{a.locale}", f"PDFINFO-SECOND-{a.locale}")
+        notes = ("PDFINFO-AFFILIATION-FIRST", "PDFINFO-AFFILIATION-SECOND")
+        if not include_legacy:
+            source_text = source_text.replace(f",author={{{legacy}}}", "", 1)
+        registrations = "\n".join(
+            rf"\ufcArticleAddAuthor{{{name}}}{{{note}}}"
+            for name, note in zip(names, notes))
+        source_text = source_text.replace(
+            "\\begin{document}", registrations + "\n\\begin{document}", 1)
+        source_text = source_text.replace(
+            "\\ufcPrintArticleFrontMatter", "\\ufcPrintArticleUFCFrontMatter", 1)
+        source_text = source_text.replace(
+            "\n\\textual", "{}{}{}\n\\textual", 1)
+        suffix = "registered-with-legacy" if include_legacy else "registered-only"
+        path = work / f"pdfinfo-article-{suffix}-{a.locale}.tex"
+        path.write_text(source_text, encoding="utf-8")
+        for step in (1, 2):
+            run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+                 "-file-line-error", f"-jobname={path.stem}",
+                 f"-output-directory={work}", str(path)],
+                work / f"{path.stem}-pdflatex-{step}.stdout")
+        result = inspect("scientific-article", a.locale, work, path, title,
+                         ", ".join(names), section, commit, names, (*notes, legacy))
+        result["article_author_route"] = suffix
+        results.append(result)
+        print(f"PDFINFO-ARTICLE-AUTHORS route={suffix} locale={a.locale} "
+              f"status={result['status']} findings={result['failures']}", flush=True)
+
     # Public -> anonymous *after* \begin{document}, before the first page:
     # a stale preamble Author value must not survive in PDF Info or XMP.
     transition, title, secret, section = fixture(

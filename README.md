@@ -4,6 +4,8 @@ Classe LaTeX comunitária para trabalhos acadêmicos da Universidade Federal do 
 
 > **Status institucional:** este é um projeto comunitário. Ele não é um template oficial ou homologado pela UFC, salvo manifestação institucional explícita em sentido contrário.
 
+> **Prioridade da v3.1.0:** a convergência normativa e visual com os três modelos Word oficiais da UFC, incluindo o preenchimento dos templates e a comparação dos PDFs finais, está em desenvolvimento. A candidata R07 passou nas verificações automatizadas do PR #633; o fechamento documental e a certificação da fonte final ainda precedem a publicação. Acompanhe [o plano UFC-01 a UFC-12](docs/UFC-CONFORMANCE-PLAN.md) e [a issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629). CI aprovado não significa homologação institucional.
+
 > **Versões:** a última versão publicada é a **v3.0.5**. A **v3.1.0 está em desenvolvimento**, sem tag, Release pública ou publicação CTAN. Os exemplos de internacionalização identificados como v3.1.0 abaixo se referem ao código de desenvolvimento (`main`), não aos ZIPs já publicados. Para uso acadêmico em produção, prefira o ZIP correspondente a uma [Release publicada](https://github.com/tiagosombrra/abntexto-ufc/releases).
 
 ## Acesso rápido
@@ -124,6 +126,8 @@ Texto do trabalho.
 Para testar a configuração da v3.1.0 nos quatro idiomas, utilize também os [quatro exemplos mínimos TeX](examples/quickstart/README.md). Cada um terá um PDF real e um recibo SHA-bound no workflow P0.9; são exemplos de desenvolvimento, não material da release v3.0.5.
 
 Para aprender pelo exemplo completo, use `template/main.tex`. Ele é um TCC tutorial: mostra o fluxo real de edição e usa os recursos principais no contexto em que aparecem. Nos bundles de Template e Overleaf, essa fonte mantém `coat-of-arms=true`, inclui `assets/institutional/ufc-coat-of-arms.png` e vem acompanhada de `abntexto-ufc-reference.pdf`, gerado a partir da mesma fonte distribuída.
+
+Na linha v3.1.0 em desenvolvimento, os exemplos mantidos de projeto e artigo são `template/research-project.tex` e `template/scientific-article.tex`. Compile localmente com `make DOCUMENT=research-project compile` ou `make DOCUMENT=scientific-article compile`. São exemplos sintéticos, com elementos estruturais correspondentes aos perfis: não reproduzem o conteúdo integral dos modelos Word da UFC nem substituem o guia institucional. O TCC tutorial demonstra elementos pré-textuais opcionais que podem ser removidos conforme o trabalho; a ficha catalográfica visual continua facultativa no depósito UFC.
 
 Para consulta sem inflar o TCC, use [docs/USER-GUIDE.md](docs/USER-GUIDE.md) e [docs/COMMAND-REFERENCE.md](docs/COMMAND-REFERENCE.md). Casos extremos e cobertura normativa permanecem em `tests/` e `standards/`, não no texto acadêmico do tutorial.
 

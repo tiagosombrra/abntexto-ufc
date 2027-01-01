@@ -178,7 +178,7 @@ list_blocks = (
     ),
     (
         'LISTA DE CÓDIGOS',
-        'SUMÁRIO',
+        'LISTA DE ABREVIATURAS E SIGLAS',
         'Código 1 — Função auxiliar para cálculo da média',
     ),
 )

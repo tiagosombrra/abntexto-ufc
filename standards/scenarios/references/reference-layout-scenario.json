@@ -7,7 +7,12 @@
     "references.alignment",
     "references.entry-spacing"
   ],
-  "locator_ruleset": "references.layout",
+  "locator_rulesets": {
+    "references.font.size": "references.layout-font-size",
+    "references.line-spacing": "references.layout-line-spacing",
+    "references.alignment": "references.layout-line-spacing",
+    "references.entry-spacing": "references.layout-line-spacing"
+  },
   "markers": {
     "margin_control": "UFCMarginControl",
     "calibration_alpha": "UFCCalAlpha",

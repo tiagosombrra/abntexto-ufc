@@ -248,6 +248,22 @@ Somente para documento principal em espanhol ou francês. Complementa o par com 
 
 No perfil scientific-article, insere uma versão traduzida identificada e rejeita o mesmo idioma do resumo principal. \ufcPrintArticleFrontMatter usa o rótulo principal escolhido por document-language; a API legada de elementos estrangeiros permanece.
 
+### \ufcArticleAddAuthor{nome}{metadados}
+
+Cadastro opt-in no perfil `scientific-article`, após selecionar o perfil e antes de imprimir o bloco inicial. Cada autor deve ter nome e metadados próprios (vínculo e contato); campos vazios provocam erro. Repita o comando para cada autor. Na ausência de cadastro explícito, a rota opt-in usa os campos legados `author` e `article-author-note`. As chamadas de autoria são distintas da numeração das notas de corpo.
+
+### \ufcArticleIdentification{texto}
+
+Identificação opcional do artigo (DOI atribuído pelo periódico, endereço ou outra informação de acesso). O texto é impresso depois das datas; deixe de usar o comando se não for aplicável. Não use DOI fictício em um manuscrito real.
+
+### \ufcPrintArticleUFCFrontMatter{resumo}{título-estrangeiro}{idioma-estrangeiro}{resumo-estrangeiro}
+
+Rota opt-in de apresentação UFC para artigos. Imprime título principal, título estrangeiro opcional, autorias/notas, resumo e palavras-chave, resumo estrangeiro opcional, datas separadas e identificação opcional. O título e o resumo estrangeiros podem ser omitidos independentemente usando argumentos vazios. Se apresentar resumo estrangeiro, selecione idioma diferente do principal e use \ufcSummaryKeywordsInLanguage para os termos. A rota aplica numeração desde a página inicial, fluxo contínuo e tamanho reduzido dos títulos de objetos no artigo. Os comandos legados \ufcPrintArticleFrontMatter, \ufcPrintArticleForeignElements e \ufcPrintArticleTranslatedSummary continuam disponíveis; não os combine com a rota opt-in no mesmo artigo.
+
+### \ufcArticlePosttextualHeading{título}
+
+Título pós-textual centralizado no artigo (apêndice, anexo ou agradecimentos), com marcador PDF. Forneça a identificação e o título completos e mantenha os agradecimentos por último. Não é um comando para outros perfis.
+
 ### \ufcPrintSummary{arquivo}
 
 Gera o resumo em português.
@@ -390,7 +406,7 @@ O segundo argumento controla a política de numeração de linhas do exemplo.
 
 ### ambiente ufclettereditems
 
-Lista de alíneas.
+Lista de alíneas com letras dobradas após z). Para uma lista que chegue a marcadores com mais de duas letras, informe um marcador de largura representativa no argumento opcional, como `[www)]`.
 
 ### ambiente ufcdashedsubitems
 

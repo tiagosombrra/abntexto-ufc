@@ -1,69 +1,126 @@
-\DocumentMetadata{
-  lang = pt-BR,
-  pdfstandard = A-2b,
-  pdfversion = 1.7
-}
-
+% Public synthetic article example. Replace the example metadata and content.
+% This is not a reproduction of the UFC Word reference or a published article.
+\DocumentMetadata{lang=pt-BR,pdfstandard=A-2b,pdfversion=1.7}
 \documentclass{abntexto-ufc}
 
 \ufcsetup{
   type = scientific-article,
+  document-language = pt,
   print-mode = single-sided,
   cover = false,
   catalog-card = false,
   coat-of-arms = false,
   font = times,
   strict-font = false,
+  tables = tabularray,
   glossary = none,
   index = none,
   institution = {Universidade Federal do Ceará},
-  author = {Nome Completo do Autor},
   title = {Normalização reprodutível de artigos científicos com uma classe institucional LaTeX},
   submission-date = {1 de setembro de 2026},
-  approval-date = {5 de setembro de 2026},
-  article-author-note = {Universidade Federal do Ceará (UFC). autor@example.org}
+  approval-date = {5 de setembro de 2026}
 }
-
+% Each author must have their own affiliation and contact information.
+\ufcArticleAddAuthor{Nome da Primeira Autora}{Vínculo institucional de exemplo. autora@example.org}
+\ufcArticleAddAuthor{Nome do Segundo Autor}{Vínculo institucional de exemplo. autor@example.org}
+% Optional: include the real DOI or other access identification only when assigned.
+% \ufcArticleIdentification{DOI: ...}
 \ufcAddBibliographyResource{backmatter/references.bib}
 
 \begin{document}
 
-\ufcPrintArticleFrontMatter{%
-  Este artigo apresenta um exemplo canônico do perfil de artigo científico do abntexto-ufc. O documento demonstra a composição do bloco inicial, a estrutura textual, o uso de citações, notas de rodapé e referências em uma fonte única, permitindo validar de forma reprodutível a apresentação final produzida pela classe.
+\ufcPrintArticleUFCFrontMatter{%
+  Este artigo apresenta um estudo demonstrativo sobre a validação reprodutível da apresentação de artigos científicos em LaTeX. O objetivo é separar a preparação do conteúdo, as propriedades tipográficas e as verificações realizadas no PDF final. O procedimento utiliza um documento de exemplo, com dois autores fictícios, resumos em dois idiomas, seções hierárquicas, citações, tabelas e ilustrações produzidas para fins didáticos. A avaliação considera a compilação da fonte, a consistência dos dados das tabelas, a navegação entre elementos e a identificação de recursos que requerem análise humana. O conjunto de resultados é ilustrativo, não representa observações de uma população nem comprova desempenho de uma ferramenta em produção. Os exemplos mostram como preservar a rastreabilidade de cada teste e distinguir uma compilação bem-sucedida da aprovação editorial de um artigo. Conclui-se que a automação pode apoiar verificações repetíveis, mas não substitui a revisão científica, a leitura integral do manuscrito ou as exigências específicas do periódico.
   \ufcSummaryKeywords{artigo científico; LaTeX; normalização; reprodutibilidade.}%
 }
-
-\ufcPrintArticleForeignElements
-  {Reproducible normalization of scientific articles with an institutional LaTeX class}
-  {This canonical example demonstrates the scientific-article profile of abntexto-ufc, including its article front block, textual organization, citations, footnotes and reference list in a reproducible document intended for rendered-output validation.}
+{Reproducible normalization of scientific articles with an institutional LaTeX class}
+{en}
+{%
+  This article presents a demonstrative study of reproducible scientific article presentation in LaTeX. Its objective is to separate content preparation, typographic properties, and checks performed on the final PDF. The procedure uses an example document with two fictional authors, abstracts in two languages, hierarchical sections, citations, tables, and illustrations prepared for teaching. The assessment considers source compilation, consistency of tabular data, navigation among elements, and the identification of properties that require human review. The results are illustrative; they do not represent observations of a population or establish the performance of a production tool. The examples demonstrate how to preserve traceability for each check and distinguish successful compilation from editorial approval of an article. The study concludes that automation may support repeatable verification, but cannot replace scientific review, reading the full manuscript, or satisfying the specific requirements of the journal.
+  \ufcSummaryKeywordsInLanguage{en}{scientific article; LaTeX; normalization; reproducibility.}%
+}
 
 \section{Introdução}
 
-A produção de documentos acadêmicos reprodutíveis depende de uma separação clara entre conteúdo, regras de apresentação e mecanismos de compilação. Em LaTeX, essa separação permite centralizar decisões tipográficas e reduzir inconsistências entre documentos derivados de um mesmo padrão institucional. A abordagem apresentada por \textcite{lamport1994} permanece uma referência para a organização declarativa de documentos técnicos.
+A produção de documentos acadêmicos reprodutíveis depende da separação entre conteúdo, regras de apresentação e mecanismos de compilação. A abordagem de \textcite{lamport1994} oferece um ponto de partida para a organização declarativa de documentos técnicos. O presente exemplo aborda a estrutura do artigo e a verificação de seu PDF.
 
-O perfil de artigo científico utilizado neste exemplo reutiliza a infraestrutura compartilhada da classe, mas aplica sua própria estrutura documental e suas regras de apresentação. Esta página também contém uma nota de rodapé controlada\footnote{Esta nota existe no exemplo canônico para permitir a inspeção visual da composição de notas no perfil de artigo científico.} para que a validação do PDF inclua uma superfície textual adicional.
+O exemplo utiliza a infraestrutura compartilhada da classe, mas aplica as regras do perfil de artigo. A nota de corpo\footnote{Nota de corpo didática, independente das notas de autoria.} demonstra que as chamadas numéricas do texto não consomem os símbolos das notas de autoria.
 
 \section{Desenvolvimento}
+\subsection{Estrutura do procedimento}
 
-\subsection{Estrutura do perfil}
+O procedimento produz uma fonte, compila o documento e registra os testes executados. A Figura~\ref{fig:fluxo-artigo} ilustra a sequência. Os elementos de capa, folha de rosto, aprovação e sumário pertencem a outros perfis e não integram este artigo.
 
-O artigo é composto por um bloco inicial específico, seguido pelas seções textuais necessárias e pela lista de referências. Elementos próprios de trabalhos acadêmicos extensos, como capa institucional, folha de rosto, folha de aprovação, ficha catalográfica, dedicatória e sumário, não fazem parte deste fluxo canônico. Essa distinção evita que a implementação de um novo perfil seja apenas uma variação superficial do modelo de monografia.
+\legend{figure}{Fluxo de preparação e verificação}
+\ufcSource{Elaboração própria para o exemplo didático.}
+\label{fig:fluxo-artigo}
+\begin{ufcobject}[here]
+  \centering
+  \includegraphics[width=.72\linewidth]{figures/example-flow.png}
+\end{ufcobject}
 
-\subsection{Reuso da infraestrutura compartilhada}
+\subsubsection{Registro dos dados}
+Os valores das tabelas são inteiramente sintéticos. Cada linha registra quantidades planejadas para um cenário didático, sem interpretação estatística.
 
-A classe mantém mecanismos comuns para tipografia, citações, referências, equações, objetos e validação de PDF. O reuso dessas superfícies reduz duplicação, mas não transforma automaticamente uma evidência compartilhada em prova específica do perfil de artigo. O contrato de validação mantém essa separação explicitamente.
+\paragraph{Verificação automática}
+A compilação e a verificação estrutural produzem resultados verificáveis em artefatos locais.
 
-Como exemplo de referência eletrônica, arquiteturas baseadas em atenção são discutidas por \textcite{vaswani2017attention}. A citação é incluída apenas para exercitar a integração bibliográfica do documento canônico e não constitui uma recomendação temática do modelo.
+\subparagraph{Registro de exceções}
+Uma falha não pode ser convertida em aprovação automática; a causa e a correção devem ser documentadas.
 
-\subsection{Validação do resultado renderizado}
+\begin{ufcLongQuotation}
+  Este bloco demonstrativo foi escrito para exemplificar a apresentação de um trecho extenso em corpo menor, com recuo definido pelo perfil. Trata-se de texto didático, não de uma transcrição de uma publicação externa, de uma norma técnica ou de um resultado experimental.
+\end{ufcLongQuotation}
 
-A aceitação do perfil exige observar o PDF efetivamente produzido, e não apenas o código-fonte. A inspeção deve verificar ordem e legibilidade do bloco inicial, títulos, autoria, resumos, palavras-chave, seções, notas, citações, referências, paginação e ausência de elementos estranhos ao perfil. Também devem ser classificados eventuais problemas de quebra de página, sobreposição, recorte ou substituição incorreta de glifos.
+\subsection{Resultados demonstrativos}
+A Tabela~\ref{tab:exec-artigo} reúne os valores fictícios de três categorias. A Tabela~\ref{tab:revisao-artigo} distingue os tipos de revisão.
+
+\begin{longabnttblr}[caption={Verificações sintéticas por categoria},label={tab:exec-artigo},remark{Fonte}={Elaboração própria.},remark{Nota}={Valores exclusivamente didáticos.}]{colspec={X[l] X[c] X[c]},rowhead=1}
+  \toprule
+  Categoria & Planejadas & Realizadas \\
+  \midrule
+  Compilação & 4 & 4 \\
+  Estrutura & 6 & 5 \\
+  Navegação & 3 & 3 \\
+  \bottomrule
+\end{longabnttblr}
+
+\begin{longabnttblr}[caption={Etapas sintéticas de revisão},label={tab:revisao-artigo},remark{Fonte}={Elaboração própria.}]{colspec={X[l] X[c]},rowhead=1}
+  \toprule
+  Etapa & Quantidade \\
+  \midrule
+  Automática & 8 \\
+  Humana & 2 \\
+  \bottomrule
+\end{longabnttblr}
+
+\legend{grafico}{Quantidade sintética de verificações planejadas}
+\ufcSource{Elaboração própria a partir da Tabela~\ref{tab:exec-artigo}.}
+\label{gra:exec-artigo}
+\begin{ufcobject}[here]
+  \centering
+  \begin{tabular}{l l r}
+    Compilação & \rule{4cm}{7pt} & 4 \\
+    Estrutura & \rule{6cm}{7pt} & 6 \\
+    Navegação & \rule{3cm}{7pt} & 3
+  \end{tabular}
+\end{ufcobject}
+
+Como exemplo de referência eletrônica, arquiteturas baseadas em atenção são discutidas por \textcite{vaswani2017attention}. A referência ilustra a ligação bibliográfica, sem recomendar o tema como metodologia de validação.
 
 \section{Considerações finais}
-
-O exemplo consolida uma superfície pequena, porém suficiente para validar o perfil de artigo científico como documento final. A etapa de aceitação associa o PDF a um commit concreto, registra o ambiente de compilação e realiza inspeção visual de todas as páginas antes da regressão completa de encerramento da fase.
+A estrutura apresentada permite testar a entrada do artigo, o fluxo das seções, os objetos, as citações e as referências sem recorrer a conteúdo institucional de terceiros. A aceitação do manuscrito final exige revisão humana e verificação das regras do periódico.
 
 \nocite{knuth}
 \ufcPrintReferences
+
+\ufcArticlePosttextualHeading{APÊNDICE A – Roteiro de verificação}
+Registre a versão da fonte, a ferramenta de compilação, os testes e o responsável pela revisão.
+
+\ufcArticlePosttextualHeading{ANEXO A – Local reservado a material externo}
+Substitua este texto didático pelo documento externo pertinente, com a atribuição e a autorização de uso aplicáveis.
+
+\ufcArticlePosttextualHeading{AGRADECIMENTOS}
+Agradecimentos ilustrativos. Em um artigo real, inclua somente as informações aplicáveis e exigidas pelo periódico.
 
 \end{document}

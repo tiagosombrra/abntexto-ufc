@@ -106,6 +106,8 @@ On a Web/Lite-only PR, the scoped TeX integration suite must explicitly prepare 
 
 The browser is run behind a loopback deny proxy with external DNS/background network disabled. Performance logs must show zero HTTP(S) requests outside the local test origin, and browser logs must show zero CSP violations. This proves that page load and both PDF analyses do not require external network access; there is no CDN fallback.
 
+CLI/Deep uses qpdf with JSON support to read the PDF catalog language and actual bookmarks, including when the PDF uses object streams. Without qpdf, those two checks report manual review; the other checks still run.
+
 The E2E requires Web/Lite to keep Deep-only `font.embedded` and `pdfa.deep` in `MANUAL REVIEW`; only CLI/Deep may certify those checks automatically.
 
 For local reproduction after a canonical/reference PDF exists, assemble the Pages package and run the same browser harness explicitly:

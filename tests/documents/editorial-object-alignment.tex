@@ -1,0 +1,47 @@
+\DocumentMetadata{lang=en-US,pdfstandard=A-2b,pdfversion=1.7}
+\ifdefined\UFCLeftEquationProbe
+  \documentclass[fleqn]{abntexto-ufc}
+\else
+  \documentclass{abntexto-ufc}
+\fi
+\usepackage{amsmath}
+\ufcsetup{cover=false,coat-of-arms=false,catalog-card=false,document-language=en}
+\makeatletter
+\ifdefined\pdfsavepos
+  \let\ProbeSavePos\pdfsavepos
+  \let\ProbeLastX\pdflastxpos
+  \let\ProbeLastY\pdflastypos
+\else
+  \let\ProbeSavePos\savepos
+  \let\ProbeLastX\lastxpos
+  \let\ProbeLastY\lastypos
+\fi
+\newcommand\ProbePos[1]{\ProbeSavePos\write16{R04POS:#1:\the\ProbeLastX:\the\ProbeLastY}}
+\renewcommand\ufcObjectLegendHook{\typeout{R04WIDTH:title:\the\hsize:object:\the\savedplacewidth}}
+\makeatother
+\begin{document}
+\makeatletter
+\let\OriginalMakeFnText\@makefntext
+\let\OriginalMakeFnMark\@makefnmark
+\long\def\@makefntext#1{
+  \def\@makefnmark{\ProbePos{footmark}\OriginalMakeFnMark}%
+  \OriginalMakeFnText{#1}}
+
+\let\OriginalLegendLabel\legendlabel
+\def\legendlabel{\ProbePos{title}\OriginalLegendLabel}
+\let\OriginalSourceLabel\srclabel
+\def\srclabel{\ProbePos{source}\OriginalSourceLabel}
+\makeatother
+\noindent\ProbePos{margin}Margin marker.\par
+\legend{figure}{Short title}
+\ufcSource{Source text.}
+\ufcNote{Note text.}
+\begin{ufcobject}[here]\ProbePos{object}\rule{8cm}{1cm}\end{ufcobject}
+\noindent Footnote reference\footnote{\ProbePos{footfirst}First line of note.\linebreak\ProbePos{footsecond}Second line of note.}.
+\begin{equation}\mbox{\ProbePos{equation}E}=mc^2\label{eq:test}\end{equation}
+\begin{equation}\mbox{\ProbePos{tagformula}Z}=Q\tag{\ProbePos{tag}9}\end{equation}
+\begin{align} a&=b+c\\ d&=e+f\end{align}
+\begin{multline} x+y+z\\ =a+b+c\end{multline}
+\[\mbox{\ProbePos{unnum}X}=Y\]
+Equation \ref{eq:test}.
+\end{document}

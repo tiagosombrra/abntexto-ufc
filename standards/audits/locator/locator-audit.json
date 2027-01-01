@@ -434,12 +434,35 @@
       ]
     },
     {
-      "id": "frontmatter.summary.word-count-keywords",
+      "id": "frontmatter.summary.word-count-keywords-word-count-range",
       "rule_ids": [
-        "summary.word-count.range",
+        "summary.word-count.range"
+      ],
+      "current_locator": "NBR 6028:2021 4.1.8(a); UFC 3.2.1.7–3.2.1.8",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "abnt-nbr-6028-2021",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "The current NBR 6028:2021 is identified, but its exact authoritative clause text is not available in the repository or public evidence corpus. Clause-level verification requires authoritative/licensed access."
+        },
+        {
+          "source_id": "ufc-guia-trabalhos-2022",
+          "locator": "3.2.1.7-3.2.1.8, p. 38-41",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf"
+        }
+      ]
+    },
+    {
+      "id": "frontmatter.summary.word-count-keywords-keywords-required",
+      "rule_ids": [
         "summary.keywords.required"
       ],
-      "current_locator": "NBR 6028:2021; UFC 3.2.1.7-3.2.1.8",
+      "current_locator": "NBR 6028:2021 4.1.7; UFC 3.2.1.7–3.2.1.8",
       "status": "PARTIAL_WITH_REASON",
       "source_checks": [
         {
@@ -486,14 +509,83 @@
       ]
     },
     {
-      "id": "frontmatter.toc.typography",
+      "id": "frontmatter.toc.typography-heading-alignment",
       "rule_ids": [
-        "toc.heading.alignment",
-        "toc.heading.case",
-        "toc.page-number.position",
+        "toc.heading.alignment"
+      ],
+      "current_locator": "NBR 6027:2012 6.1; UFC 3.2.1.13",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "abnt-nbr-6027-2012",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "The contract records NBR 6027:2012 clauses 6.1-6.3, but the authoritative standard text is not available in the repository or public evidence corpus. The clause locator is therefore not independently certified until authoritative/licensed review."
+        },
+        {
+          "source_id": "ufc-guia-trabalhos-2022",
+          "locator": "3.2.1.13, p. 51-52",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf"
+        }
+      ]
+    },
+    {
+      "id": "frontmatter.toc.typography-heading-case",
+      "rule_ids": [
+        "toc.heading.case"
+      ],
+      "current_locator": "UFC 3.2.1.13",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "abnt-nbr-6027-2012",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "The contract records NBR 6027:2012 clauses 6.1-6.3, but the authoritative standard text is not available in the repository or public evidence corpus. The clause locator is therefore not independently certified until authoritative/licensed review."
+        },
+        {
+          "source_id": "ufc-guia-trabalhos-2022",
+          "locator": "3.2.1.13, p. 51-52",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf"
+        }
+      ]
+    },
+    {
+      "id": "frontmatter.toc.typography-page-number-position",
+      "rule_ids": [
+        "toc.page-number.position"
+      ],
+      "current_locator": "NBR 6027:2012 5.4; UFC 3.2.1.13",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "abnt-nbr-6027-2012",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "The contract records NBR 6027:2012 clauses 6.1-6.3, but the authoritative standard text is not available in the repository or public evidence corpus. The clause locator is therefore not independently certified until authoritative/licensed review."
+        },
+        {
+          "source_id": "ufc-guia-trabalhos-2022",
+          "locator": "3.2.1.13, p. 51-52",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf"
+        }
+      ]
+    },
+    {
+      "id": "frontmatter.toc.typography-section-hierarchy-mirror",
+      "rule_ids": [
         "toc.section-hierarchy.mirror"
       ],
-      "current_locator": "NBR 6027:2012 6.1-6.3; UFC 3.2.1.13",
+      "current_locator": "NBR 6027:2012 6.2",
       "status": "PARTIAL_WITH_REASON",
       "source_checks": [
         {

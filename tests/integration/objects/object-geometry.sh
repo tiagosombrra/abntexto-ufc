@@ -8,6 +8,7 @@ flags="-interaction=nonstopmode -halt-on-error -file-line-error"
 
 cleanup() {
   rm -f objeto-geometria-*.aux objeto-geometria-*.log objeto-geometria-*.out objeto-geometria-*.pdf
+  rm -f objeto-editorial-*.aux objeto-editorial-*.log objeto-editorial-*.out objeto-editorial-*.pdf
 }
 trap cleanup EXIT INT TERM
 
@@ -67,6 +68,26 @@ for name in ('UFC-OBJECT-SOURCE-FONTSIZE', 'UFC-OBJECT-NOTE-FONTSIZE'):
     close(name, scalar(name), expected_small)
 PY
 
+done
+
+# Exercise both actual equation placements with PDF-management footnote tagging.
+editorial_fixture=tests/documents/editorial-object-alignment.tex
+for engine in pdflatex lualatex; do
+  for mode in center left; do
+    job="objeto-editorial-$engine-$mode"
+    if [ "$mode" = left ]; then
+      source="\def\UFCLeftEquationProbe{1}\input{$editorial_fixture}"
+    else
+      source="$editorial_fixture"
+    fi
+    for pass in 1 2; do
+      "$engine" -jobname="$job" $flags "$source" > "/tmp/$job.log" 2>&1 || {
+        cat "/tmp/$job.log"
+        exit 1
+      }
+    done
+    python3 tests/checks/objects/editorial_object_alignment.py "$job.log" --mode "$mode"
+  done
 done
 
 sh tests/integration/objects/illustration-evidence.sh

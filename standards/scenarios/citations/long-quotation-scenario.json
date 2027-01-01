@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
   "component": "long-quotation",
-  "locator_ruleset": "citations.direct-long",
+  "locator_rulesets": {
+    "quotation.long.block": "citations.direct-long-long-block",
+    "quotation.long.indent.left": "citations.direct-long-long-block",
+    "quotation.long.font.size": "citations.direct-long-long-font-size",
+    "quotation.long.line-spacing": "citations.direct-long-long-block",
+    "quotation.long.quotation-marks": "citations.direct-long-long-block"
+  },
   "rules": [
     "quotation.long.block",
     "quotation.long.indent.left",

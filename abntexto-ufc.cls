@@ -931,20 +931,46 @@
   { \end{ufcLongQuotation} }
 
 % Tagging-safe ABNT alíneas and subalíneas using LaTeX block-list keys.
-\NewDocumentEnvironment{ufclettereditems}{}
-  {\begin{enumerate}[
-    item-label={\alph{enumi})},
+\ExplSyntaxOn
+\cs_new:Npn \ufc_repeated_alinea:n #1
+  {
+    \prg_replicate:nn {1 + \int_div_truncate:nn {#1 - 1}{26}}
+      {\int_to_alph:n {1 + \int_mod:nn {#1 - 1}{26}}}
+  }
+\box_new:N \l_ufc_alinea_label_box
+\dim_new:N \l_ufc_alinea_label_width_dim
+\dim_new:N \l_ufc_alinea_text_indent_dim
+\NewDocumentEnvironment{ufclettereditems}{O{}}
+  {
+    % Keep the 2 cm label indent and at least the legacy text indent.
+    % An explicit width sample can be supplied for longer markers.
+    \hbox_set:Nn \l_ufc_alinea_label_box {#1}
+    \dim_set:Nn \l_ufc_alinea_label_width_dim
+      {\dim_max:nn {.5cm}{\box_wd:N \l_ufc_alinea_label_box}}
+    \int_step_inline:nn {26}
+      {
+        \hbox_set:Nn \l_ufc_alinea_label_box
+          {\ufc_repeated_alinea:n {26 + ##1})}
+        \dim_set:Nn \l_ufc_alinea_label_width_dim
+          {\dim_max:nn {\l_ufc_alinea_label_width_dim}
+            {\box_wd:N \l_ufc_alinea_label_box}}
+      }
+    \dim_set:Nn \l_ufc_alinea_text_indent_dim
+      {\dim_max:nn {2.8cm}{2.1cm + \l_ufc_alinea_label_width_dim}}
+    \begin{enumerate}[
+    item-label={\ufc_repeated_alinea:n {\value{enumi}})},
     item-vspace=0pt,
     begin-vspace=0pt,
     end-vspace=0pt,
     para-vspace=0pt,
-    left-margin=2.8cm,
-    label-width=.5cm,
-    label-sep=.3cm,
+    left-margin=\l_ufc_alinea_text_indent_dim,
+    label-width=\l_ufc_alinea_label_width_dim,
+    label-sep=\dim_eval:n {\l_ufc_alinea_text_indent_dim - 2cm - \l_ufc_alinea_label_width_dim},
     item-indent=0pt,
     label-align=left
   ]}
   {\end{enumerate}}
+\ExplSyntaxOff
 \NewDocumentEnvironment{ufcdashedsubitems}{}
   {\begin{enumerate}[
     item-label={---},
@@ -1167,13 +1193,17 @@
   \hrule width 5cm
   \kern 3pt
 }
+\newlength{\ufcFootnoteMarkWidth}
 \long\def\@makefntext#1{%
   \parindent=0pt
   \abntsmall\singlesp
-  \hangindent=2cm
+  % Measure the unlinked superscript; keep the visible mark in the top-level
+  % hbox recognized by the LaTeX footnote-tagging patcher.
+  \settowidth{\ufcFootnoteMarkWidth}{\@textsuperscript{\normalfont\@thefnmark}\enspace}%
+  \hangindent=\ufcFootnoteMarkWidth
   \hangafter=1
   \noindent
-  \hbox to 2cm{\hss\@makefnmark\enspace}#1%
+  \hbox to \ufcFootnoteMarkWidth{\@makefnmark\enspace\hss}#1%
 }
 \makeatother
 
@@ -1215,8 +1245,15 @@
           {
             % Keep the upper table identification/title at body size while
             % lower continuation/source/note text remains reduced.
-            \SetTblrStyle{caption,lasthead,capcont}{font=\normalsize}
+            \bool_if:NTF \g_ufc_article_continuous_bool
+              { \SetTblrStyle{caption,lasthead,capcont}{font=\abntsmall} }
+              { \SetTblrStyle{caption,lasthead,capcont}{font=\normalsize} }
             \SetTblrStyle{firsthead-text,lasthead-text,conthead-text,lastfoot}{font=\abntsmall}
+
+            % Retain the UFC source/remark label separator regardless of
+            % upstream tabularray default changes. Scope to ABNT themes.
+            \DefTblrTemplate { remark-sep } { ufc-remark-colon } {:\space}
+            \SetTblrTemplate { remark-sep } { ufc-remark-colon }
 
             % Upstream caption/lasthead/continuation templates explicitly use
             % the 'abnt' variants, so changing only the active template fails.
@@ -1458,7 +1495,52 @@
 \RequirePackage{ragged2e}
 
 \makeatletter
-\newcommand{\ufcstarttoc}[1]{\@starttoc{#1}}
+% ABNTexto 1.1 uses a custom entry renderer rather than the kernel's
+% dottedtocline. The PDF-management hyperref driver installs links through
+% contentsline hooks, which the upstream renderer does not invoke.
+% Only adapt lists read through the UFC entry point, and leave the legacy
+% hyperref driver (which wraps the entry arguments itself) untouched.
+\newcommand{\ufc@toclevel}{0}
+\newcommand{\ufc@linkedextline}[5]{%
+  \begingroup
+    \parindent=0pt \leftskip=#1\relax
+    \rightskip=\extrightmargin\relax \parfillskip=-\rightskip
+    \advance\leftskip by#2\relax
+    \hookextline \hskip-#2\relax
+    \UseHookWithArguments{contentsline/text/before}{4}%
+      {\ufc@toclevel}{#4}{#5}{\@contentsline@destination}%
+    #3{#4}%
+    \UseHookWithArguments{contentsline/text/after}{4}%
+      {\ufc@toclevel}{#4}{#5}{\@contentsline@destination}%
+    \extleaders \nobreak\hbox to\extpagenumwidth{\hfil
+      \UseHookWithArguments{contentsline/page/before}{4}%
+        {\ufc@toclevel}{#4}{#5}{\@contentsline@destination}%
+      #5%
+      \UseHookWithArguments{contentsline/page/after}{4}%
+        {\ufc@toclevel}{#4}{#5}{\@contentsline@destination}%
+      \noprotrusion}%
+    \nbpar
+  \endgroup
+}
+\newcommand{\ufc@enabletoclinks}{%
+  \let\ufc@originalcontentsline\contentsline
+  \def\contentsline##1##2##3##4{%
+    \@ifundefined{toclevel@##1}{\def\ufc@toclevel{0}}%
+      {\edef\ufc@toclevel{\csname toclevel@##1\endcsname}}%
+    \ufc@originalcontentsline{##1}{##2}{##3}{##4}%
+  }%
+  \let\extline\ufc@linkedextline
+}
+\newcommand{\ufcstarttoc}[1]{%
+  \begingroup
+    \ifdefined\IfDocumentMetadataT
+      \IfDocumentMetadataT{%
+        \IfHookExistsTF{contentsline/text/before}{\ufc@enabletoclinks}{}%
+      }%
+    \fi
+    \@starttoc{#1}%
+  \endgroup
+}
 
 % Keep one unified illustration list in source order while preserving typed lists.
 \def\loilabelwidth{5.4em}
@@ -2224,7 +2306,12 @@
       \MakeUppercase{\ufc_meta_use:n {location}}\par
       \ufc_meta_use:n {year}\par
     \endgroup
-    \clearpage
+    % The external cover is uncounted. Its page anchor must not
+    % take the name of the first counted page after the reset.
+    \group_begin:
+      \hypersetup{pageanchor=false}
+      \clearpage
+    \group_end:
     \setcounter{page}{\int_use:N \g_ufc_initial_page_int}
   }
 
@@ -2465,6 +2552,143 @@
     \ufc_article_apply_body_typography:
   }
 
+% Opt-in UFC article front block; the preceding legacy route is unchanged.
+\bool_new:N \g_ufc_article_continuous_bool
+
+% Explicit opt-in metadata list; the existing single-author fields remain valid.
+\seq_new:N \g_ufc_article_authors_seq
+\tl_new:N \g_ufc_article_identification_tl
+\NewDocumentCommand \ufcArticleAddAuthor { m +m }
+  {
+    \ufc_article_require_profile:
+    \tl_if_blank:nTF {#1}
+      { \ClassError{abntexto-ufc}{Empty~article~author}{Provide~the~author~name.} }
+      {
+        \tl_if_blank:nTF {#2}
+          { \ClassError{abntexto-ufc}{Empty~article~author~metadata}{Provide~the~author~affiliation~and~contact.} }
+          { \seq_gput_right:Nn \g_ufc_article_authors_seq { {#1}{#2} } }
+      }
+  }
+\NewDocumentCommand \ufcArticleIdentification { m }
+  {
+    \ufc_article_require_profile:
+    \tl_gset:Nn \g_ufc_article_identification_tl {#1}
+  }
+\int_new:N \l_ufc_article_author_int
+\cs_new_protected:Npn \ufc_article_author_row:nn #1#2
+  {
+    \int_incr:N \l_ufc_article_author_int
+    \group_begin:
+      \raggedleft
+      \renewcommand{\thefootnote}{\prg_replicate:nn {\l_ufc_article_author_int}{*}}
+      #1\footnote{#2}\addtocounter{footnote}{-1}\par
+    \group_end:
+  }
+\cs_new_protected:Npn \ufc_article_ufc_author:
+  {
+    \int_zero:N \l_ufc_article_author_int
+    \seq_if_empty:NTF \g_ufc_article_authors_seq
+      { \ufc_article_author_row:nn {\ufc_meta_use:n {author}}{\ufc_meta_use:n {article-author-note}} }
+      { \seq_map_inline:Nn \g_ufc_article_authors_seq { \ufc_article_author_row:nn ##1 } }
+  }
+
+\cs_new_protected:cpn { ps@ufcarticlefirst }
+  {
+    \cs_set:cpn { @oddhead } { \hfil\abntsmall\thepage }
+    \cs_set_eq:cc { @evenhead } { @oddhead }
+    \cs_set_eq:cN { @oddfoot } \prg_do_nothing:
+    \cs_set_eq:cN { @evenfoot } \prg_do_nothing:
+  }
+
+\cs_new_protected:Npn \ufc_article_block_summary:nn #1#2
+  {
+    \par\vspace{\baselineskip}
+    \group_begin:
+      \ufc_summary_select_language:n {#1}
+      \singlesp
+      \setlength{\parindent}{0pt}
+      {\centering\bfseries\MakeUppercase{\prop_item:Nn \g_ufc_summary_headings_prop {#1}}\par}
+      \vspace{\baselineskip}
+      \justifying\noindent #2\par
+    \group_end:
+  }
+
+% Arguments: primary summary, foreign title, foreign language, foreign summary.
+% Blank foreign title and summary are independent omissions.
+\NewDocumentCommand \ufcPrintArticleUFCFrontMatter { +m m m +m }
+  {
+    \ufc_article_require_profile:
+    \clist_map_inline:nn {title,submission-date,approval-date}
+      { \ufc_article_require_meta:n {##1} }
+    \seq_if_empty:NT \g_ufc_article_authors_seq
+      {
+        \ufc_article_require_meta:n {author}
+        \ufc_article_require_meta:n {article-author-note}
+      }
+    \ufc_article_require_summary:n {#1}
+    \tl_if_blank:nF {#4}
+      {
+        \str_if_eq:eeT {#3} {\tl_use:N \g_ufc_document_language_tl}
+          {
+            \ClassError{abntexto-ufc}
+              {Translated~article~summary~duplicates~the~main~language}
+              {Select~a~different~language~for~this~summary.}
+          }
+      }
+    % Select the textual layout before emitting any content. The first
+    % section then need not run the upstream geometry-changing transition.
+    \bool_gset_true:N \g_ufc_article_continuous_bool
+    % UFC article guide: object identifications and captions use the
+    % reduced size, unlike the academic-work body-size title convention.
+    \cs_set_eq:NN \ufcArticleLegendFont \abntsmall
+    \textual
+    \cs_set_eq:NN \trytextual \scan_stop:
+    \cs_set:Npn \hooksection { \ufcSectionHook }
+    \thispagestyle{ufcarticlefirst}
+    \ufc_article_primary_title:
+    \tl_if_blank:nF {#2}
+      { \par\vspace{\baselineskip}{\centering\singlesp\bfseries\MakeUppercase{#2}\par} }
+    \ufc_article_ufc_author:
+    \exp_args:NV \ufc_article_block_summary:nn \g_ufc_document_language_tl {#1}
+    \tl_if_blank:nF {#4}
+      {
+        \ufc_summary_mark_language:n {#3}
+        \ufc_article_block_summary:nn {#3}{#4}
+      }
+    \par\vspace{\baselineskip}
+    {\singlesp
+      \noindent\ufc_doc_text:n {submitted-on}:~\ufc_meta_use:n {submission-date}.\par
+      \noindent\ufc_doc_text:n {article-approved-on}:~\ufc_meta_use:n {approval-date}.\par}
+    \tl_if_empty:NF \g_ufc_article_identification_tl
+      { \par\noindent\tl_use:N \g_ufc_article_identification_tl\par }
+    \ufc_article_apply_body_typography:
+    % A long front block and author insertions can leave insufficient
+    % space for the heading and initial paragraph. Keep a minimum room
+    % before entering the body, without forcing a page for short articles.
+    \par
+    \dim_compare:nNnT {\pagegoal-\pagetotal} < {8\baselineskip} {\newpage}
+  }
+
+
+% Article post-textual elements remain in the continuous text flow.
+\NewDocumentCommand \ufcArticlePosttextualHeading { m }
+  {
+    \ufc_article_require_profile:
+    \par\addvspace{\baselineskip}
+    % Reserve heading room using a break opportunity, not an immediate
+    % newpage from stale page-builder totals. The positive and negative
+    % skip cancel on the same page; TeX may break before the reservation.
+    \penalty -100
+    \vskip 6\baselineskip
+    \penalty 9999
+    \vskip -6\baselineskip
+    \nobreak
+    \phantomsection
+    \addcontentsline{toc}{section}{\ufcTocPosttextualTitle{#1}}
+    {\centering\bfseries\noindent\MakeUppercase{#1}\par}
+    \nobreak\vspace{\baselineskip}\nobreak
+  }
+
 \NewDocumentCommand \ufcPrintArticleForeignElements { +m +m }
   {
     \ufc_article_require_profile:
@@ -2574,19 +2798,17 @@
 % Keep upper object identification/title within the real object width at body size.
 \makeatletter
 \providecommand{\ufcObjectLegendHook}{}
+\providecommand{\ufcArticleLegendFont}{}
 \def\printlegendbox{\hfil\vtop{%
   \leavevmode\targetlegend
-  \setbox0=\hbox{{\legendlabel}\savedlegend}%
-  \dimen@=\legendmaxwidth\relax
-  \ifdim\savedplacewidth<\dimen@
-    \dimen@=\savedplacewidth
-  \fi
-  \ifdim\wd0>\dimen@
-    \hsize=\dimen@
-  \else
-    \hsize=\wd0
-  \fi
+  \ufcArticleLegendFont
+  % The centered box has the object's width, not its title's natural width.
+  % In multiplace, the outer title precedes the group measurement.
+  \hsize=\savedplacewidth
+  \ifdim\hsize=0pt \hsize=\linewidth \fi
+  \ifdim\hsize>\linewidth \hsize=\linewidth \fi
   \normalsize\singlesp
+  \ufcArticleLegendFont
   \ufcObjectLegendHook
   \hangfrom{\legendlabel}\savedlegend\strut
 }}
@@ -3192,11 +3414,17 @@
 \NewDocumentCommand \ufcAddBibliographyResource { m }
   { \addbibresource{#1} }
 
+% Resolve localized labels before hyperref's PDF-string expansion.
+\cs_new_protected:Npn \ufc_add_posttextual_toc:n #1
+  { \addcontentsline{toc}{section}{\ufcTocPosttextualTitle{#1}} }
+
 \cs_new_protected:Npn \ufc_print_references:
   {
-    \ufc_primary_section_break:
+    \bool_if:NTF \g_ufc_article_continuous_bool
+      { \par\addvspace{\baselineskip}\nobreak }
+      { \ufc_primary_section_break: }
     \cs_if_exist:NT \phantomsection { \phantomsection }
-    \addcontentsline{toc}{section}{\ufcTocPosttextualTitle{\ufc_doc_text:n {references}}}
+    \exp_args:Ne \ufc_add_posttextual_toc:n {\ufc_doc_text:n {references}}
     \begingroup
       \parindent=0pt
       \begin{center}
@@ -3430,6 +3658,39 @@
       {#1}
   }
 
+% Compatibility for the measured tabularray 2026A (2026-12-26) release:
+% trial cell measurement globally sets \glsifmeasuring and leaves it set.
+% Restore the incoming predicate before final cell output via public hooks.
+% Do not apply this narrowly qualified workaround to untested releases.
+\cs_new_eq:NN \l_ufc_tblr_glsifmeasuring_saved_cs \prg_do_nothing:
+\AddToHook{begindocument/end}
+  {
+    \IfPackageAtLeastTF{tabularray}{2026-12-26}
+      {
+        \IfPackageAtLeastTF{tabularray}{2026-12-27}
+          { }
+          {
+            \cs_if_exist:NT \glsifmeasuring
+              {
+                \cs_if_exist:NT \AddToTblrHook
+                  {
+                    \AddToTblrHook{trial/before}[abntexto-ufc/glossaries]
+                      {
+                        \cs_set_eq:NN \l_ufc_tblr_glsifmeasuring_saved_cs
+                          \glsifmeasuring
+                      }
+                    \AddToTblrHook{trial/after}[abntexto-ufc/glossaries]
+                      {
+                        \cs_gset_eq:NN \glsifmeasuring
+                          \l_ufc_tblr_glsifmeasuring_saved_cs
+                      }
+                  }
+              }
+          }
+      }
+      { }
+  }
+
 \cs_new_protected:Npn \ufc_setup_glossary_module:
   {
     \newglossarystyle{ufc}
@@ -3454,7 +3715,7 @@
   {
     \cs_if_exist:NTF \printglossary
       {
-        \ufc_aligned_posttextual_heading:n {\ufc_doc_text:n {glossary}}
+        \exp_args:Ne \ufc_aligned_posttextual_heading:n {\ufc_doc_text:n {glossary}}
         \begingroup
           \setglossarysection{none}
           \glstocfalse
@@ -3479,6 +3740,12 @@
     \cs_if_exist:NTF \printindex
       {
         \begingroup
+          % NBR 6034:2026, 6.10 and 6.13, for the Portuguese index only.
+          \str_if_eq:VnT \g_ufc_document_language_tl {pt}
+            {
+              \cs_set:Npn \seename {ver}
+              \cs_set:Npn \alsoname {ver~também}
+            }
           \onehalfsp
           \printindex
         \endgroup
@@ -3502,6 +3769,26 @@
 
 \ExplSyntaxOn
 
+\seq_new:N \l_ufc_pdf_article_author_names_seq
+\cs_new_protected:Npn \ufc_pdf_article_author_name:nn #1#2
+  { \seq_put_right:Nn \l_ufc_pdf_article_author_names_seq {#1} }
+\cs_new_protected:Npn \ufc_pdf_apply_public_author:
+  {
+    \str_if_eq:VnTF \g_ufc_document_type_tl {scientific-article}
+      {
+        \seq_if_empty:NTF \g_ufc_article_authors_seq
+          { \hypersetup{pdfauthor={\ufc_meta_use:n {author}}} }
+          {
+            \seq_clear:N \l_ufc_pdf_article_author_names_seq
+            \seq_map_inline:Nn \g_ufc_article_authors_seq
+              { \ufc_pdf_article_author_name:nn ##1 }
+            \hypersetup
+              { pdfauthor={\seq_use:Nn \l_ufc_pdf_article_author_names_seq {,~}} }
+          }
+      }
+      { \hypersetup{pdfauthor={\ufc_meta_use:n {author}}} }
+  }
+
 \cs_new_protected:Npn \ufc_pdf_apply_document_properties:
   {
     % Source-authored fields are finalized by \ufcsetup in the preamble.
@@ -3517,7 +3804,7 @@
         \hypersetup{pdfauthor={}}
       }
       {
-        \hypersetup{pdfauthor={\ufc_meta_use:n {author}}}
+        \ufc_pdf_apply_public_author:
       }
   }
 

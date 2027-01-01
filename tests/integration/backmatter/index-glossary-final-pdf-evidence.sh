@@ -63,6 +63,16 @@ done
 check_log "$absent_job"
 
 mkdir -p "$(dirname "$evidence")"
+# In the Portuguese index, use the labels specified by NBR 6034:2026.
+remissives=$(pdftotext -raw "$present_job.pdf" - | tr '\n' ' ')
+for match in 'IGREMISSIVEA,[[:space:]]+ver[[:space:]]+IGINDEXALPHA' \
+             'IGREMISSIVEB,[[:space:]]+ver também[[:space:]]+IGINDEXALPHA'; do
+  if ! printf '%s\n' "$remissives" | grep -Eq "$match"; then
+    echo "Index audit failed: Portuguese cross-reference not found: $match"
+    exit 1
+  fi
+done
+
 python3 tests/checks/backmatter/normative_index_glossary.py \
   "$present_job.pdf" "$absent_job.pdf" \
   --json "$evidence" \

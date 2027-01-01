@@ -11,6 +11,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,11 +27,37 @@ EXPECTED = {
     "uniform_triangles": {"vertices": 81, "edges": 208, "cells": 128, "ratio": 2**0.5},
 }
 LOCALES = ("pt", "en", "es", "fr")
+# Teaching-asset policy, not an ABNT-prescribed millimetre measurement.
+MAX_UNUSED_PAGE_BORDER_PT = 1.0
+GEOMETRY_EPSILON_PT = 0.001
 
 
 def sha(data: bytes) -> str:
     """Bind comparisons to immutable fixture and generated content bytes."""
     return hashlib.sha256(data).hexdigest()
+
+
+def check_pdf_geometry(pdf: bytes, edge_count: int) -> None:
+    """Ensure the visible grid is not clipped or padded by a second margin."""
+    number = rb"(-?\d+(?:\.\d+)?)"
+    box = re.search(rb"/MediaBox\s*\[" + rb"\s+".join([number] * 4) + rb"\]", pdf)
+    stream = re.search(rb"stream\n(.*?)\nendstream", pdf, re.S)
+    if not box or not stream:
+        raise AssertionError("Missing vector page or content")
+    content = stream.group(1)
+    stroke = re.search(number + rb" w\n", content)
+    edges = re.findall(number + rb" " + number + rb" m " + number + rb" " + number + rb" l S", content)
+    if not stroke or len(edges) != edge_count:
+        raise AssertionError("Incomplete PDF vector grid")
+    half = float(stroke.group(1)) / 2
+    coords = [tuple(map(float, edge)) for edge in edges]
+    xs = [x for a, _, b, _ in coords for x in (a, b)]
+    ys = [y for _, a, _, b in coords for y in (a, b)]
+    x0, y0, x1, y1 = map(float, box.groups())
+    gaps = (min(xs) - half - x0, min(ys) - half - y0,
+            x1 - max(xs) - half, y1 - max(ys) - half)
+    if any(gap < -GEOMETRY_EPSILON_PT or gap > MAX_UNUSED_PAGE_BORDER_PT for gap in gaps):
+        raise AssertionError(f"Vector-grid clipping or excess internal padding: {gaps}")
 
 
 def check_assets(out: Path) -> None:
@@ -73,6 +100,7 @@ def check_assets(out: Path) -> None:
         pdf = (out / f"{name}.pdf").read_bytes()
         if b"/Count 1" not in pdf or b"startxref\n" not in pdf or not pdf.endswith(b"%%EOF\n"):
             raise AssertionError(f"PDF structure corrupted for {name}")
+        check_pdf_geometry(pdf, int(got["edges"]))
         svg = (out / f"{name}.svg").read_text(encoding="utf-8")
         if svg.count("<line ") != int(got["edges"]) or "<svg " not in svg:
             raise AssertionError(f"SVG mesh geometry incomplete for {name}")
@@ -83,6 +111,8 @@ def check_assets(out: Path) -> None:
             "heading", "motivation", "method", "interpretation", "limitations"
         )):
             raise AssertionError(f"Missing original written content: {locale}")
+        if r"\hbox to \linewidth{" not in text:
+            raise AssertionError(f"Illustration group lacks an explicit shared width: {locale}")
         if any(f"{name}.pdf" not in text for name in EXPECTED):
             raise AssertionError(f"Missing figure from scientific manuscript: {locale}")
         if r"\providecommand{\MeshStudyFigurePath}{artifacts/canonical-mesh-study}" not in text:
@@ -123,6 +153,15 @@ def main() -> None:
         if "status=PASS" not in check.stdout:
             raise AssertionError("Reproducibility check was not performed")
         check_assets(work)
+        # Reject clipping and redundant interior blank space independently of the manifest.
+        pdf = (work / "uniform_quads.pdf").read_bytes()
+        for box in (b"/MediaBox [21 21 419 419]", b"/MediaBox [0 0 440 440]"):
+            mutated = re.sub(rb"/MediaBox \[[^\]]+\]", box, pdf, count=1)
+            try:
+                check_pdf_geometry(mutated, EXPECTED["uniform_quads"]["edges"])
+            except AssertionError:
+                continue
+            raise AssertionError("Bad drawing bounding box passed")
         # Mutants must be rejected; never validate by file existence alone.
         corrupted = work / "mesh_metrics.csv"
         corrupted.write_text(corrupted.read_text().replace(",81,", ",82,", 1),
@@ -136,7 +175,7 @@ def main() -> None:
         if args.artifacts:
             check_assets(args.artifacts)
     print("MESH-STUDY-FAST-EVIDENCE status=PASS profiles=7 locales=4 "
-          "cases=3 diagrams=3 independent_count_assertions=9 negative_mutants=1 "
+          "cases=3 diagrams=3 independent_count_assertions=9 negative_mutants=3 "
           "release_authorized=false")
 
 

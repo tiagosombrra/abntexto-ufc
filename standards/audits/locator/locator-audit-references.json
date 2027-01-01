@@ -4,9 +4,32 @@
   "purpose": "N1 incremental locator classification for reference layout and current NBR 6023:2025-only rules.",
   "rulesets": [
     {
-      "id": "references.layout",
+      "id": "references.layout-font-size",
       "rule_ids": [
-        "references.font.size",
+        "references.font.size"
+      ],
+      "current_locator": "Guia UFC de Trabalhos 3.2.3.1",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "ufc-guia-trabalhos-2022",
+          "locator": "3.2.3.1, p. 54",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf"
+        },
+        {
+          "source_id": "abnt-nbr-6023-2025",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "ABNT NBR 6023:2025 is the current technical authority identified by the contract, but exact authoritative clause-level text for section 6.3 is not available in the repository or public evidence corpus. Clause-level verification requires authoritative/licensed access. The UFC guide remains verified institutional evidence but internally cites the superseded 2018 edition and therefore does not establish current-edition authority."
+        }
+      ]
+    },
+    {
+      "id": "references.layout-line-spacing",
+      "rule_ids": [
         "references.line-spacing",
         "references.alignment",
         "references.entry-spacing"

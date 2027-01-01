@@ -102,7 +102,7 @@ def pdf(lines: list[tuple[float, float, float, float]]) -> bytes:
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 440 440] "
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [19.625 19.625 420.375 420.375] "
         b"/Resources << >> /Contents 4 0 R >>",
         b"<< /Length " + str(len(stream)).encode("ascii")
         + b" >>\nstream\n" + stream + b"endstream",
@@ -163,12 +163,13 @@ def latex_body(locale: str, text: dict, metrics: list[dict]) -> bytes:
         rf"\legend{{figure}}{{{text['figure_title']}}}",
         rf"\ufcSource{{{text['figure_source']}}}",
         r"\begin{ufcobject}[here]",
-        r"\centering",
-        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/uniform_quads.pdf}",
+        # Measure the group as one full-width box, including the flexible gaps.
+        r"\hbox to \linewidth{%",
+        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/uniform_quads.pdf}%",
         r"\hfill",
-        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/anisotropic_quads.pdf}",
+        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/anisotropic_quads.pdf}%",
         r"\hfill",
-        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/uniform_triangles.pdf}",
+        r"\includegraphics[width=.28\linewidth]{\MeshStudyFigurePath/uniform_triangles.pdf}}",
         r"\end{ufcobject}",
         rf"\legend{{table}}{{{text['table_title']}}}",
         rf"\ufcSource{{{text['table_source']}}}",

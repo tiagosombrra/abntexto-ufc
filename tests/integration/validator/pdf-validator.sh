@@ -11,8 +11,12 @@ report="/tmp/abntexto-ufc-pdf-validator.json"
 
 python3 -m py_compile tools/validate-ufc-pdf.py
 python3 - <<'PY'
+import json
+from pathlib import Path
 import runpy
 import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, 'tools')
 module = runpy.run_path('tools/validate-ufc-pdf.py', run_name='ufc_pdf_validator')
@@ -36,6 +40,27 @@ if font_status(fallback, 'strict') != module['FAIL']:
     raise SystemExit('textual fallback should fail in the strict profile')
 if font_status(fallback, 'portable') != module['WARN']:
     raise SystemExit('textual fallback should warn in the portable profile')
+metadata = module['pdf_catalog_metadata']
+root = {'/Type': '/Catalog', '/Lang': 'u:pt-BR'}
+archive = {'qpdf': [{}, {'trailer': {'value': {'/Root': '1 0 R'}},
+                        'obj:1 0 R': {'value': root}}], 'outlines': [{'title': 'Referências'}]}
+with patch('shutil.which', return_value='/usr/bin/qpdf'):
+    for candidate, expected in (
+        (archive, ('pt-BR', True)),
+        ({**archive, 'outlines': []}, ('pt-BR', False)),
+        ({'qpdf': [{}, {'trailer': {'value': {'/Root': '1 0 R'}},
+                       'obj:1 0 R': {'value': {'/Type': '/Catalog'}}}],
+          'outlines': []}, ('', False)),
+        ({'qpdf': []}, None),
+    ):
+        result = SimpleNamespace(returncode=0, stdout=json.dumps(candidate))
+        with patch.dict(metadata.__globals__, run=lambda *args, **kwargs: result):
+            if metadata(Path('unused.pdf')) != expected:
+                raise SystemExit('CLI PDF catalog extraction contract drift')
+with patch('shutil.which', return_value=None):
+    if metadata(Path('unused.pdf')) is not None:
+        raise SystemExit('CLI PDF catalog inspection must remain pending without qpdf')
+
 PY
 
 set +e

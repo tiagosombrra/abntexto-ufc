@@ -386,7 +386,7 @@
     "summary.word-count": [
       {
         "id": "summary.word-count.range",
-        "requirement": "Resumo e abstract de trabalhos acadêmicos contêm de 150 a 500 palavras.",
+        "requirement": "Para o resumo e o abstract de trabalhos acadêmicos, recomenda-se a extensão de 150 a 500 palavras.",
         "keys": [
           "academic_work_min",
           "academic_work_max"
@@ -395,6 +395,9 @@
       {
         "id": "summary.keywords.required",
         "requirement": "Resumo e abstract apresentam palavras-chave ou keywords.",
+        "locator": "NBR 6028:2021 4.1.7; UFC 3.2.1.7–3.2.1.8",
+        "normativity": "required",
+        "kind": "keywords",
         "values": {
           "required": true
         }
@@ -434,6 +437,7 @@
       {
         "id": "toc.heading.alignment",
         "requirement": "O título SUMÁRIO é centralizado.",
+        "locator": "NBR 6027:2012 6.1; UFC 3.2.1.13",
         "keys": [
           "heading_centered"
         ]
@@ -441,6 +445,8 @@
       {
         "id": "toc.heading.case",
         "requirement": "O título SUMÁRIO é apresentado em letras maiúsculas.",
+        "locator": "UFC 3.2.1.13",
+        "normativity": "institutional-requirement",
         "keys": [
           "heading_uppercase"
         ]
@@ -448,13 +454,16 @@
       {
         "id": "toc.page-number.position",
         "requirement": "No sumário, os números de página são apresentados à direita.",
+        "locator": "NBR 6027:2012 5.4; UFC 3.2.1.13",
         "keys": [
           "page_numbers"
         ]
       },
       {
         "id": "toc.section-hierarchy.mirror",
-        "requirement": "O sumário reproduz a hierarquia tipográfica das seções do documento.",
+        "requirement": "Recomenda-se reproduzir no sumário a hierarquia tipográfica das seções do documento.",
+        "locator": "NBR 6027:2012 6.2",
+        "normativity": "recommended",
         "keys": [
           "mirror_section_hierarchy"
         ]
@@ -496,7 +505,8 @@
       },
       {
         "id": "quotation.long.indent.left",
-        "requirement": "Citação direta com mais de três linhas usa recuo esquerdo de 4 cm.",
+        "requirement": "Recomenda-se recuo esquerdo de 4 cm para a citação direta com mais de três linhas; a NBR exige recuo padronizado.",
+        "normativity": "recommended",
         "keys": [
           "left_indent_mm"
         ],
@@ -506,7 +516,9 @@
       },
       {
         "id": "quotation.long.font.size",
-        "requirement": "Citação direta com mais de três linhas usa fonte reduzida de tamanho 10.",
+        "requirement": "A NBR exige fonte menor que a do texto; tamanho 10 é o valor recomendado no Guia UFC e usado pelo ABNTEXTO.",
+        "locator": "NBR 10520:2023 7.1.1; Guia UFC de Trabalhos 4.1(c)",
+        "normativity": "recommended",
         "keys": [
           "font_pt"
         ],
@@ -538,7 +550,9 @@
     "references.layout": [
       {
         "id": "references.font.size",
-        "requirement": "As referências usam fonte tamanho 12.",
+        "requirement": "Pelo Guia UFC, as referências usam fonte tamanho 12.",
+        "locator": "Guia UFC de Trabalhos 3.2.3.1",
+        "normativity": "institutional-requirement",
         "keys": [
           "font_pt"
         ]

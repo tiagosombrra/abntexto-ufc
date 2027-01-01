@@ -7,6 +7,7 @@ import io
 import re
 import hashlib
 import json
+import os
 import shutil
 import socket
 import sys
@@ -137,6 +138,7 @@ class Browser:
                 ],
                 stdout=driver_stream,
                 stderr=subprocess.STDOUT,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
             )
         finally:
             driver_stream.close()
@@ -183,7 +185,7 @@ class Browser:
                             "binary": self.chrome,
                             "args": [
                                 "--headless=new",
-                                "--no-sandbox",
+                                *([] if os.name == "nt" else ["--no-sandbox"]),
                                 "--disable-dev-shm-usage",
                                 "--disable-background-networking",
                                 "--disable-component-update",
@@ -202,6 +204,7 @@ class Browser:
         if not isinstance(created, dict) or not created.get("sessionId"):
             fail(f"ChromeDriver session response is invalid: {created!r}")
         self.session = str(created["sessionId"])
+        self.browser_version = str(created.get("capabilities", {}).get("browserVersion", ""))
         self.command(
             "POST",
             "/timeouts",
@@ -1166,7 +1169,8 @@ def main() -> None:
         site_root_label = str(site_root)
 
     chrome = (
-        shutil.which("google-chrome")
+        os.environ.get("UFC_CHROME_BINARY")
+        or shutil.which("google-chrome")
         or shutil.which("chromium")
         or shutil.which("chromium-browser")
     )
@@ -1228,9 +1232,11 @@ def main() -> None:
                     fail(f"positive PDF {check_id} is not PASS: {positive_checks.get(check_id)}")
             if positive_report.get("verdict") == FAIL:
                 fail("positive canonical/reference PDF received FAIL in Web/Lite")
+            if args.profile != "portable" and positive_report.get("verdict") != "REVIEW REQUIRED":
+                fail("strict/accessibility Web/Lite must require manual deep review")
             for check_id in ("font.embedded", "pdfa.deep"):
                 check = positive_checks.get(check_id)
-                if not check or check.get("status") != REVIEW or check.get("mandatory") is not False:
+                if not check or check.get("status") != REVIEW or check.get("mandatory") is not (args.profile != "portable"):
                     fail(f"positive Web/Lite deep boundary drift for {check_id}: {check}")
 
             negative_report = analyze_through_ui(browser, negative, args.profile)
@@ -1248,7 +1254,7 @@ def main() -> None:
                 fail(f"negative non-A4 fixture verdict is not FAIL: {negative_report.get('verdict')}")
             for check_id in ("font.embedded", "pdfa.deep"):
                 check = negative_checks.get(check_id)
-                if not check or check.get("status") != REVIEW or check.get("mandatory") is not False:
+                if not check or check.get("status") != REVIEW or check.get("mandatory") is not (args.profile != "portable"):
                     fail(f"negative Web/Lite deep boundary drift for {check_id}: {check}")
 
             profile_reports: dict[str, Any] = {}
@@ -1369,7 +1375,7 @@ def main() -> None:
             ]
             denied_proxy_requests = list(getattr(deny_proxy, "denied_requests", []))
 
-            chrome_version = subprocess.run(
+            chrome_version = browser.browser_version if os.name == "nt" else subprocess.run(
                 [chrome, "--version"], text=True, capture_output=True, check=False
             ).stdout.strip()
             driver_version = subprocess.run(

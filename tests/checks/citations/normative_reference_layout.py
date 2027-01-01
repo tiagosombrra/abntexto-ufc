@@ -25,11 +25,18 @@ if str(TOOLS) not in sys.path:
 
 from repository_paths import standard_file
 
+from locator_scope import verify_locator_scope
 from normative_full import load_full_contract
 from pdf_measurement import PDFMeasurementError, bbox_pages, normalize, typography_runs
 
 SCENARIO = standard_file("reference-layout-scenario.json")
 LOCATOR = standard_file("locator-audit-references.json")
+LOCATOR_RULESETS = {
+    "references.font.size": "references.layout-font-size",
+    "references.line-spacing": "references.layout-line-spacing",
+    "references.alignment": "references.layout-line-spacing",
+    "references.entry-spacing": "references.layout-line-spacing"
+}
 VALIDATION_POLICY = standard_file("validation-reference-policy.json")
 
 RULE_ORDER = [
@@ -53,17 +60,6 @@ def load_json(path: Path) -> dict[str, Any]:
     if not isinstance(value, dict):
         fail(f"{path} must contain an object")
     return value
-
-
-def ruleset(document: dict[str, Any], ruleset_id: str) -> dict[str, Any]:
-    matches = [
-        item
-        for item in document.get("rulesets", [])
-        if isinstance(item, dict) and item.get("id") == ruleset_id
-    ]
-    if len(matches) != 1:
-        fail(f"locator ruleset {ruleset_id}: expected one match, found {len(matches)}")
-    return matches[0]
 
 
 def token(text: str) -> str:
@@ -169,13 +165,13 @@ def main() -> None:
 
         or scenario.get("component") != "reference-layout"
         or scenario.get("rules") != RULE_ORDER
-        or scenario.get("locator_ruleset") != "references.layout"
     ):
         fail("invalid scenario schema/component/scope")
 
-    locator_scope = ruleset(locator, "references.layout").get("rule_ids")
-    if locator_scope != RULE_ORDER:
-        fail(f"references.layout locator scope drift: {locator_scope}")
+    try:
+        verify_locator_scope(scenario, locator, LOCATOR_RULESETS, RULE_ORDER)
+    except ValueError as exc:
+        fail(str(exc))
 
     contract = load_full_contract()
     rules = {rule["id"]: rule for rule in contract["rules"]}

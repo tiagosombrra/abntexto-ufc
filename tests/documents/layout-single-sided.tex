@@ -6,11 +6,15 @@
 }
 
 \makeatletter
-\newcommand{\ufcFootnoteProbe}{%
-  \typeout{UFC-FOOTNOTE-HANG=\the\hangindent}%
-  \typeout{UFC-FOOTNOTE-HANGAFTER=\the\hangafter}%
-  \typeout{UFC-FOOTNOTE-FONTSIZE=\f@size}%
-  \typeout{UFC-FOOTNOTE-BASELINE=\the\baselineskip}%
+\newlength{\ufcProbeMarkWidth}
+\newcommand{\ufcFootnoteProbe}[1]{%
+  % Measure the rendered mark independently of the class's hanging length.
+  \settowidth{\ufcProbeMarkWidth}{\@makefnmark\enspace}%
+  \typeout{UFC-FOOTNOTE-#1-MARKWIDTH=\the\ufcProbeMarkWidth}%
+  \typeout{UFC-FOOTNOTE-#1-HANG=\the\hangindent}%
+  \typeout{UFC-FOOTNOTE-#1-HANGAFTER=\the\hangafter}%
+  \typeout{UFC-FOOTNOTE-#1-FONTSIZE=\f@size}%
+  \typeout{UFC-FOOTNOTE-#1-BASELINE=\the\baselineskip}%
 }
 \makeatother
 
@@ -26,7 +30,9 @@
 
 \section{Introdução}
 \typeout{UFC-PARINDENT=\the\parindent}
-Texto de validação do corpo em tamanho normal, espaçamento de um e meio e recuo de primeira linha. Esta nota verifica a apresentação reduzida, o espaçamento simples e o alinhamento suspenso das linhas subsequentes\footnote{\ufcFootnoteProbe Nota de rodapé deliberadamente extensa para produzir mais de uma linha e validar o tamanho reduzido, a entrelinha simples, o recuo suspenso das linhas subsequentes sob a primeira letra do texto e o filete normativo.}.
+Texto de validação do corpo em tamanho normal, espaçamento de um e meio e recuo de primeira linha. Esta nota verifica a apresentação reduzida, o espaçamento simples e o alinhamento suspenso das linhas subsequentes\footnote{\ufcFootnoteProbe{ONE} Nota de rodapé deliberadamente extensa para produzir mais de uma linha e validar o tamanho reduzido, a entrelinha simples, o recuo suspenso das linhas subsequentes sob a primeira letra do texto e o filete normativo.}.
+
+A largura da marca também deve acompanhar uma numeração de dois algarismos\footnote[10]{\ufcFootnoteProbe{TWO} Nota de controle de dois algarismos, deliberadamente longa para manter a verificação do alinhamento das linhas subsequentes sob o início do texto.}.
 
 \subsection{Seção secundária}
 Texto de validação da seção secundária.
