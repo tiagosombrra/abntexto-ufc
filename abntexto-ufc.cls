@@ -3769,6 +3769,26 @@
 
 \ExplSyntaxOn
 
+\seq_new:N \l_ufc_pdf_article_author_names_seq
+\cs_new_protected:Npn \ufc_pdf_article_author_name:nn #1#2
+  { \seq_put_right:Nn \l_ufc_pdf_article_author_names_seq {#1} }
+\cs_new_protected:Npn \ufc_pdf_apply_public_author:
+  {
+    \str_if_eq:VnTF \g_ufc_document_type_tl {scientific-article}
+      {
+        \seq_if_empty:NTF \g_ufc_article_authors_seq
+          { \hypersetup{pdfauthor={\ufc_meta_use:n {author}}} }
+          {
+            \seq_clear:N \l_ufc_pdf_article_author_names_seq
+            \seq_map_inline:Nn \g_ufc_article_authors_seq
+              { \ufc_pdf_article_author_name:nn ##1 }
+            \hypersetup
+              { pdfauthor={\seq_use:Nn \l_ufc_pdf_article_author_names_seq {,~}} }
+          }
+      }
+      { \hypersetup{pdfauthor={\ufc_meta_use:n {author}}} }
+  }
+
 \cs_new_protected:Npn \ufc_pdf_apply_document_properties:
   {
     % Source-authored fields are finalized by \ufcsetup in the preamble.
@@ -3784,7 +3804,7 @@
         \hypersetup{pdfauthor={}}
       }
       {
-        \hypersetup{pdfauthor={\ufc_meta_use:n {author}}}
+        \ufc_pdf_apply_public_author:
       }
   }
 
