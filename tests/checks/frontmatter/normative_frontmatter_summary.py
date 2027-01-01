@@ -447,7 +447,9 @@ def main() -> None:
     maximum = int(rule["values"]["academic_work_max"])
     counts = {"vernacular": vern["word_count"], "foreign": foreign["word_count"]}
     actual = all(minimum <= value <= maximum for value in counts.values())
-    evidence.append(record(rule["id"], "PASS" if actual else "FAIL",
+    if rule["normativity"] != "recommended":
+        fail("academic summary length must be advisory")
+    evidence.append(record(rule["id"], "PASS" if actual else "WARN",
                            {"min": minimum, "max": maximum}, counts,
                            "pdftotext -bbox-layout"))
 

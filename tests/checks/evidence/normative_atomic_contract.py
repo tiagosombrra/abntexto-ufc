@@ -54,6 +54,30 @@ def main() -> None:
     if aliases.get("deposit.pdfa") != ["deposit.pdfa.required", "pdfa.profile.project"]:
         fail("PDF/A institutional requirement and project profile must be separate")
 
+    if atomic["summary.word-count.range"]["normativity"] != "recommended":
+        fail("academic summary length must remain advisory")
+    if atomic["summary.keywords.required"]["normativity"] != "required":
+        fail("academic summary keywords must remain required")
+
+    for rule_id, expected in {
+        "toc.heading.alignment": "required",
+        "toc.heading.case": "institutional-requirement",
+        "toc.page-number.position": "required",
+        "toc.section-hierarchy.mirror": "recommended",
+    }.items():
+        if atomic[rule_id]["normativity"] != expected:
+            fail(f"incorrect table of contents authority for {rule_id}")
+
+    for rule_id, expected in {
+        "quotation.long.indent.left": "recommended",
+        "quotation.long.font.size": "recommended",
+        "quotation.long.line-spacing": "required",
+        "references.font.size": "institutional-requirement",
+        "references.entry-spacing": "required",
+    }.items():
+        if atomic[rule_id]["normativity"] != expected:
+            fail(f"incorrect citation/reference authority for {rule_id}")
+
     page = atomic["page.a4"]
     if page["values"] != {"width_mm": 210, "height_mm": 297}:
         fail("page.a4 expected values must contain only the normative paper dimensions")

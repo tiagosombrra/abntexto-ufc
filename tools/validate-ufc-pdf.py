@@ -189,13 +189,50 @@ def check_structure(t, document_type='undergraduate-capstone'):
         ))
     return cs
 
+def pdf_catalog_metadata(pdf):
+    """Read actual catalog metadata, including PDF object streams."""
+    exe = shutil.which('qpdf')
+    if not exe:
+        return None
+    result = run([exe, '--json=2', '--json-key=qpdf', '--json-key=outlines', str(pdf)], check=False)
+    if result.returncode != 0:
+        return None
+    try:
+        payload = json.loads(result.stdout)
+        objects = payload['qpdf'][1]
+        root_ref = objects['trailer']['value']['/Root']
+        catalog = objects['obj:' + root_ref]['value']
+        if catalog['/Type'] != '/Catalog':
+            return None
+        lang = catalog.get('/Lang', '')
+        if not isinstance(lang, str) or not lang.startswith('u:'):
+            lang = ''
+        else:
+            lang = lang[2:].strip()
+        outlines = payload['outlines']
+        if not isinstance(outlines, list):
+            return None
+        return lang, bool(outlines)
+    except (TypeError, KeyError, IndexError, ValueError):
+        return None
+
 def check_meta(pdf,inf,profile):
-    raw=pdf.read_bytes().decode('latin-1',errors='ignore')
-    lang=re.search(r'/Lang\s*(?:\(([^)]*)\)|/([^\s/>]+))',raw); lang=(lang.group(1) or lang.group(2)) if lang else ''
-    cs=[Check('meta.lang','Metadata','Primary language','WCAG PDF16 / preservation',PASS if lang else WARN,lang or 'missing','Set pt-BR.' if not lang else '',mandatory=False),Check('meta.title','Metadata','PDF title','Repository best practice',PASS if inf.get('Title') else WARN,inf.get('Title') or 'missing','Set the PDF/XMP title.' if not inf.get('Title') else '',mandatory=False),Check('meta.author','Metadata','PDF author','Repository best practice',PASS if inf.get('Author') else WARN,inf.get('Author') or 'missing','Set the PDF/XMP author.' if not inf.get('Author') else '',mandatory=False)]
+    catalog_meta = pdf_catalog_metadata(pdf)
+    if catalog_meta is None:
+        lang_check = Check('meta.lang','Metadata','Primary language','WCAG PDF16 / preservation',REVIEW,
+                           'PDF catalog not inspected.','Run with qpdf JSON support.',mandatory=False)
+        bookmark_check = Check('access.bookmarks','Accessibility','Bookmarks','WCAG PDF2',REVIEW,
+                               'PDF outline not inspected.','Run with qpdf JSON support.',mandatory=False)
+    else:
+        lang, outlines = catalog_meta
+        lang_check = Check('meta.lang','Metadata','Primary language','WCAG PDF16 / preservation',PASS if lang else WARN,
+                           lang or 'Missing from PDF catalog.','Set the primary document language.' if not lang else '',mandatory=False)
+        bookmark_check = Check('access.bookmarks','Accessibility','Bookmarks','WCAG PDF2',PASS if outlines else WARN,
+                               'Detected.' if outlines else 'No outline entries.','Add hierarchical bookmarks.' if not outlines else '',mandatory=False)
+    cs=[lang_check,Check('meta.title','Metadata','PDF title','Repository best practice',PASS if inf.get('Title') else WARN,inf.get('Title') or 'missing','Set the PDF/XMP title.' if not inf.get('Title') else '',mandatory=False),Check('meta.author','Metadata','PDF author','Repository best practice',PASS if inf.get('Author') else WARN,inf.get('Author') or 'missing','Set the PDF/XMP author.' if not inf.get('Author') else '',mandatory=False)]
     tagged=inf.get('Tagged','').lower()=='yes'; acc=profile=='accessibility'
     cs.append(Check('access.tagged','Accessibility','Tagged/structured PDF','PDF/UA / WCAG',PASS if tagged else (FAIL if acc else WARN),f"Tagged: {inf.get('Tagged','unknown')}",'Generate a tagged PDF.' if not tagged else '',mandatory=acc))
-    outlines='/Outlines' in raw; cs.append(Check('access.bookmarks','Accessibility','Bookmarks','WCAG PDF2',PASS if outlines else WARN,'Detected.' if outlines else 'Not detected.','Add hierarchical bookmarks.' if not outlines else '',mandatory=False))
+    cs.append(bookmark_check)
     enc=inf.get('Encrypted','').lower(); cs.append(Check('security.encrypted','Integrity','No encryption','Repository submission',PASS if enc.startswith('no') else FAIL,inf.get('Encrypted','unknown'),'Remove password/encryption.' if not enc.startswith('no') else ''))
     meta=run([tool('pdfinfo'),'-meta',str(pdf)],check=False).stdout
     profile_name=RULES['deposit.pdfa']['values']['project_profile']; claim=bool(re.search(r'pdfaid:part[^>]*>\s*2\s*<',meta,re.I) and re.search(r'pdfaid:conformance[^>]*>\s*B\s*<',meta,re.I))

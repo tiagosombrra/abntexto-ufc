@@ -244,15 +244,15 @@ def make_doc(profile: str, locale: str, target: Path) -> tuple[str, list[str]]:
                 source.write_text(text + "\n", encoding="utf-8")
                 extra_sources.append(str(source))
             lines += [
-                rf"\ufcPrintAcknowledgments{{{support / (name + '-ack.tex')}}}",
-                rf"\ufcPrintErrata{{{support / (name + '-errata.tex')}}}",
+                rf"\ufcPrintAcknowledgments{{{(support / (name + '-ack.tex')).as_posix()}}}",
+                rf"\ufcPrintErrata{{{(support / (name + '-errata.tex')).as_posix()}}}",
             ]
         if profile not in PROJECTS:
             lines += [
                 r"\ufcPrintApprovalPage",
                 rf"\ufcPrintRequiredSummaries"
-                rf"{{{support / (name + '-primary.tex')}}}"
-                rf"{{{support / (name + '-secondary.tex')}}}",
+                rf"{{{(support / (name + '-primary.tex')).as_posix()}}}"
+                rf"{{{(support / (name + '-secondary.tex')).as_posix()}}}",
             ]
         lines += [r"\ufcPrintListOfFigures", r"\ufcPrintListOfTables"]
         if profile in ACADEMIC_PROFILES:
@@ -260,8 +260,8 @@ def make_doc(profile: str, locale: str, target: Path) -> tuple[str, list[str]]:
                 r"\ufcPrintListOfIllustrations",
                 r"\ufcPrintListOfTextTables",
                 r"\ufcPrintListOfCharts",
-                rf"\ufcPrintListOfAbbreviationsAndAcronyms{{{support / (name + '-abbreviations.tex')}}}",
-                rf"\ufcPrintListOfSymbols{{{support / (name + '-symbols.tex')}}}",
+                rf"\ufcPrintListOfAbbreviationsAndAcronyms{{{(support / (name + '-abbreviations.tex')).as_posix()}}}",
+                rf"\ufcPrintListOfSymbols{{{(support / (name + '-symbols.tex')).as_posix()}}}",
             ]
         lines.append(r"\ufcPrintTableOfContents")
     lines += [

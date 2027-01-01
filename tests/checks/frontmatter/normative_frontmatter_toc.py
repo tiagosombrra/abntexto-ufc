@@ -322,6 +322,8 @@ def main() -> None:
     )
 
     hierarchy_rule = rules["toc.section-hierarchy.mirror"]
+    if hierarchy_rule["normativity"] != "recommended":
+        fail("table of contents typography mirroring must be advisory")
     hierarchy_expected = hierarchy_rule["values"]["mirror_section_hierarchy"]
     hierarchy_measurements: dict[str, Any] = {}
     hierarchy_pass = hierarchy_expected is True
@@ -371,7 +373,7 @@ def main() -> None:
     evidence.append(
         record(
             "toc.section-hierarchy.mirror",
-            "PASS" if hierarchy_pass else "FAIL",
+            "PASS" if hierarchy_pass else "WARN",
             {"mirror_section_hierarchy": hierarchy_expected},
             hierarchy_measurements,
             "pdftohtml -xml -zoom 1.0",
@@ -379,7 +381,7 @@ def main() -> None:
     )
 
     status_counts = dict(Counter(item["status"] for item in evidence))
-    result = "PASS" if all(item["status"] == "PASS" for item in evidence) else "FAIL"
+    result = "FAIL" if status_counts.get("FAIL", 0) else "PASS"
     payload = {
         "schema_version": 1,
         "validation_scope": "frontmatter",

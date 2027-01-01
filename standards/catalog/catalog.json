@@ -522,13 +522,13 @@
     {
       "id": "summary.word-count",
       "category": "frontmatter",
-      "requirement": "Resumo e abstract respeitam a extensão aplicável ao trabalho acadêmico e usam palavras-chave conforme a NBR 6028 vigente.",
+      "requirement": "Para o resumo e o abstract de trabalhos acadêmicos, recomenda-se a extensão de 150 a 500 palavras.",
       "sources": [
         "abnt-nbr-6028-2021",
         "ufc-guia-trabalhos-2022"
       ],
-      "locator": "NBR 6028:2021; UFC 3.2.1.7-3.2.1.8",
-      "normativity": "required",
+      "locator": "NBR 6028:2021 4.1.8(a); UFC 3.2.1.7–3.2.1.8",
+      "normativity": "recommended",
       "kind": "word-count",
       "values": {
         "academic_work_min": 150,
@@ -590,12 +590,12 @@
     {
       "id": "toc.typography",
       "category": "toc",
-      "requirement": "O sumário reproduz a hierarquia tipográfica das seções, apresenta paginação à direita e usa o título SUMÁRIO centralizado.",
+      "requirement": "O sumário apresenta paginação à direita e título centralizado; o guia UFC usa o título em maiúsculas, e a NBR recomenda espelhar a tipografia das seções.",
       "sources": [
         "abnt-nbr-6027-2012",
         "ufc-guia-trabalhos-2022"
       ],
-      "locator": "NBR 6027:2012 6.1-6.3; UFC 3.2.1.13",
+      "locator": "NBR 6027:2012 5.4, 6.1–6.2; UFC 3.2.1.13",
       "normativity": "required",
       "kind": "toc-layout",
       "values": {
@@ -638,12 +638,12 @@
     {
       "id": "quotation.long",
       "category": "citations",
-      "requirement": "Citação direta com mais de três linhas usa bloco distinto, recuo de 4 cm, fonte reduzida, espaço simples e sem aspas.",
+      "requirement": "Citação direta com mais de três linhas tem destaque com recuo padronizado, fonte menor, espaço simples e sem aspas. Recomenda-se o recuo de 4 cm.",
       "sources": [
         "abnt-nbr-10520-2023",
         "ufc-guia-citacoes-2025"
       ],
-      "locator": "NBR 10520:2023; Guia UFC de Citações 2025",
+      "locator": "NBR 10520:2023 7.1.1; Guia UFC de Citações 2025 2.3.1.2",
       "normativity": "required",
       "kind": "block-layout",
       "values": {

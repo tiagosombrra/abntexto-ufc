@@ -125,6 +125,8 @@ Para testar a configuração da v3.1.0 nos quatro idiomas, utilize também os [q
 
 Para aprender pelo exemplo completo, use `template/main.tex`. Ele é um TCC tutorial: mostra o fluxo real de edição e usa os recursos principais no contexto em que aparecem. Nos bundles de Template e Overleaf, essa fonte mantém `coat-of-arms=true`, inclui `assets/institutional/ufc-coat-of-arms.png` e vem acompanhada de `abntexto-ufc-reference.pdf`, gerado a partir da mesma fonte distribuída.
 
+Na linha v3.1.0 em desenvolvimento, os exemplos mantidos de projeto e artigo são `template/research-project.tex` e `template/scientific-article.tex`. Compile localmente com `make DOCUMENT=research-project compile` ou `make DOCUMENT=scientific-article compile`. São exemplos sintéticos, com elementos estruturais correspondentes aos perfis: não reproduzem o conteúdo integral dos modelos Word da UFC nem substituem o guia institucional. O TCC tutorial demonstra elementos pré-textuais opcionais que podem ser removidos conforme o trabalho; a ficha catalográfica visual continua facultativa no depósito UFC.
+
 Para consulta sem inflar o TCC, use [docs/USER-GUIDE.md](docs/USER-GUIDE.md) e [docs/COMMAND-REFERENCE.md](docs/COMMAND-REFERENCE.md). Casos extremos e cobertura normativa permanecem em `tests/` e `standards/`, não no texto acadêmico do tutorial.
 
 ## Idiomas e internacionalização — somente v3.1.0 em desenvolvimento

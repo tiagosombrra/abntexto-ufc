@@ -119,15 +119,38 @@
       ]
     },
     {
-      "id": "citations.direct-long",
+      "id": "citations.direct-long-long-block",
       "rule_ids": [
         "quotation.long.block",
         "quotation.long.indent.left",
-        "quotation.long.font.size",
         "quotation.long.line-spacing",
         "quotation.long.quotation-marks"
       ],
-      "current_locator": "NBR 10520:2023; Guia UFC de Citações 2025",
+      "current_locator": "NBR 10520:2023 7.1.1; Guia UFC de Citações 2025 2.3.1.2",
+      "status": "PARTIAL_WITH_REASON",
+      "source_checks": [
+        {
+          "source_id": "abnt-nbr-10520-2023",
+          "locator": null,
+          "status": "UNAVAILABLE_WITH_REASON",
+          "checked_at": "2026-08-24",
+          "reason": "The current NBR 10520:2023 is identified, but its exact authoritative clause text for long direct citations is not available in the repository or public evidence corpus. Clause-level verification requires authoritative/licensed access."
+        },
+        {
+          "source_id": "ufc-guia-citacoes-2025",
+          "locator": "2.3.1.2, p. 9",
+          "status": "VERIFIED",
+          "checked_at": "2026-08-24",
+          "basis_url": "https://biblioteca.ufc.br/wp-content/uploads/2025/06/guianormalizacaocitacoes2025.pdf"
+        }
+      ]
+    },
+    {
+      "id": "citations.direct-long-long-font-size",
+      "rule_ids": [
+        "quotation.long.font.size"
+      ],
+      "current_locator": "NBR 10520:2023 7.1.1; Guia UFC de Trabalhos 4.1(c)",
       "status": "PARTIAL_WITH_REASON",
       "source_checks": [
         {

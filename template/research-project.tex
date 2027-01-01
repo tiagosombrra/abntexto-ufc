@@ -1,0 +1,137 @@
+% Public synthetic research project. Replace all example metadata and content.
+% Not a reproduction of the UFC Word reference.
+\DocumentMetadata{lang=pt-BR,pdfstandard=A-2b,pdfversion=1.7}
+\documentclass{abntexto-ufc}
+
+\ufcsetup{
+  type = research-project,
+  document-language = pt,
+  print-mode = single-sided,
+  cover = true,
+  coat-of-arms = false,
+  tables = tabularray,
+  font = times,
+  strict-font = false,
+  institution = {Universidade Federal do Ceará},
+  submission-entity = {Universidade Federal do Ceará},
+  project-program = {Programa de Pós-Graduação em Computação},
+  project-type = {Projeto de pesquisa},
+  author = {Nome Completo do Autor},
+  title = {Diagnóstico de qualidade dos dados públicos de mobilidade},
+  subtitle = {um projeto demonstrativo},
+  advisor = {Nome da Pessoa Orientadora},
+  location = {Fortaleza},
+  year = {2026}
+}
+\ufcAddBibliographyResource{backmatter/references.bib}
+
+\begin{document}
+\pretextual
+% To omit the cover, set cover=false above, keeping the title page.
+\ufcPrintCover
+\ufcPrintTitlePage
+\ufcPrintListOfFigures
+\ufcPrintListOfCharts
+\ufcPrintListOfTextTables
+\ufcPrintListOfTables
+\ufcPrintTableOfContents
+
+\textual
+\section{Introdução}
+Este projeto investiga se registros abertos de horários de ônibus podem
+ser preparados para análise sem perder informação sobre suas limitações.
+A pergunta é: quais inconsistências mais afetam as comparações entre linhas?
+O objetivo é medir lacunas e duplicidades e documentar critérios de limpeza.
+Um procedimento reproduzível permite saber quais registros foram excluídos
+e por quê.
+
+\section{Referencial teórico}
+A avaliação de qualidade depende do uso pretendido dos dados, e não só
+da contagem de erros \parencite{wang1996}. Neste projeto, completude e
+consistência serão avaliadas separadamente.
+
+\section{Metodologia}
+A amostra incluirá arquivos públicos de três períodos. As etapas serão
+identificar campos ausentes, detectar chaves duplicadas e comparar as
+taxas por linha. As regras e os casos descartados serão registrados
+em um relatório vinculado à versão dos dados.
+
+\subsection{Procedimento de análise}
+A Figura~\ref{fig:fluxo-projeto} resume a sequência de preparação.
+
+\legend{figure}{Fluxo demonstrativo de análise}
+\ufcSource{Elaboração própria.}
+\label{fig:fluxo-projeto}
+\begin{ufcobject}[here]
+  \centering
+  \includegraphics[width=.72\linewidth]{figures/example-flow.png}
+\end{ufcobject}
+
+\subsubsection{Registros e critérios}
+Os valores apresentados na Tabela~\ref{tab:amostra-projeto} são quantidades previstas para um cenário didático, não dados coletados.
+
+\paragraph{Preparação}
+Os arquivos serão identificados por versão antes da análise.
+
+\subparagraph{Registro de exclusões}
+As exclusões serão justificadas e vinculadas ao arquivo de origem.
+
+\begin{longabnttblr}[caption={Planejamento didático da amostra},label={tab:amostra-projeto},remark{Fonte}={Elaboração própria.},remark{Nota}={Quantidades hipotéticas, não dados coletados.}]{colspec={X[l] X[c]},rowhead=1}
+  \toprule
+  Período & Arquivos previstos \\
+  \midrule
+  1 & 4 \\
+  2 & 6 \\
+  3 & 3 \\
+  \bottomrule
+\end{longabnttblr}
+
+\legend{grafico}{Arquivos hipotéticos por período}
+\ufcSource{Elaboração própria.}
+\label{gra:amostra-projeto}
+\begin{ufcobject}[here]
+  \centering
+  \begin{tabular}{l l r}
+    Período 1 & \rule{4cm}{7pt} & 4 \\
+    Período 2 & \rule{6cm}{7pt} & 6 \\
+    Período 3 & \rule{3cm}{7pt} & 3
+  \end{tabular}
+\end{ufcobject}
+
+\section{Recursos}
+Serão utilizados dados públicos, um computador do laboratório e software
+livre. O cronograma reserva tempo para revisar manualmente uma amostra
+dos resultados antes da redação final.
+
+\section{Cronograma}
+O Quadro~\ref{qua:cronograma} distribui quatro etapas ao longo de três meses.
+
+\legend{quadro}{Cronograma de execução}
+\ufcSource{Elaboração própria.}
+\label{qua:cronograma}
+\begin{ufcobject}[here]
+  \centering
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    Atividade & Mês 1 & Mês 2 & Mês 3 \\ \hline
+    Seleção das fontes & X & & \\ \hline
+    Auditoria dos registros & X & X & \\ \hline
+    Revisão dos resultados & & & X \\ \hline
+    Redação final & & & X \\ \hline
+  \end{tabular}
+\end{ufcobject}
+
+\ufcPrintReferences
+\appendix{Roteiro de coleta}
+Registre a fonte, a data de acesso e o identificador de cada arquivo.
+
+\appendix{Roteiro de auditoria}
+Registre o critério aplicado, a decisão e o resultado da revisão.
+
+\annex{Local reservado a documentação externa}
+Substitua este exemplo pelo material externo pertinente, com atribuição.
+
+\annex{Local reservado a comprovação complementar}
+Inclua somente o material externo permitido e necessário ao projeto.
+
+\end{document}

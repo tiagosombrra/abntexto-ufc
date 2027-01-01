@@ -100,7 +100,7 @@ A configuração **document-language=pt|en|es|fr** é independente de **labels-l
 
 Em espanhol ou francês, use **\ufcPrintOptionalEnglishSummary{arquivo-ingles}** apenas quando a versão inglesa complementar for necessária. Cada arquivo deve ter o conteúdo realmente traduzido e as palavras-chave no respectivo idioma, por meio de **\ufcSummaryKeywordsInLanguage{idioma}{termos}**. O documento deve declarar o idioma apropriado em **\DocumentMetadata** separadamente. A ordem é a política opt-in deste projeto, não uma declaração de que a ABNT estabelece automaticamente essa sequência para qualquer instituição.
 
-Para artigos científicos, o título do resumo principal acompanha o idioma escolhido por **document-language** e uma tradução identificada pode ser acrescentada por **\ufcPrintArticleTranslatedSummary{idioma}{texto}**, sujeita às condições da revista. Os comandos antigos permanecem válidos e não mudam seus nomes ou semântica.
+Para artigos científicos, o título do resumo principal acompanha o idioma escolhido por **document-language** e uma tradução identificada pode ser acrescentada por **\ufcPrintArticleTranslatedSummary{idioma}{texto}**, sujeita às condições da revista. Os comandos antigos permanecem válidos e não mudam seus nomes ou semântica. Para o fluxo UFC opt-in use `\ufcArticleAddAuthor{nome}{metadados}` para cada autoria, `\ufcPrintArticleUFCFrontMatter{resumo}{título-estrangeiro}{idioma}{resumo-estrangeiro}` e, quando aplicável, `\ufcArticleIdentification{texto}`. Os títulos estrangeiro e resumo traduzido são opcionais de forma independente; para artigos de periódicos, a NBR 6028:2021 recomenda 100 a 250 palavras por resumo. Não combine o novo bloco com os comandos legados. O exemplo sintético mantido em `template/scientific-article.tex` demonstra o fluxo; `template/research-project.tex` exemplifica projeto com capa opcional, cronograma e pós-textuais. Nenhum desses exemplos é um manuscrito publicado ou reprodução integral dos modelos Word da UFC.
 
 Consulte [Política de idiomas dos resumos](SUMMARY-LANGUAGE-POLICY.md) para exemplos completos, ressalvas quanto à UFC, limitações de conformidade e testes em PDFs reais. Nenhuma tradução automática do conteúdo ou dos dados institucionais é realizada.
 
@@ -456,6 +456,8 @@ Material externo:
 ```
 
 Cada elemento inicia em página própria e recebe a apresentação de cabeçalho definida pela classe.
+
+Se o anexo tiver referências próprias, a ABNT NBR 14724:2024, § 4.2.3.1 (versão corrigida de 2025), prevê apresentá-las em nota de rodapé do próprio anexo ou em lista específica. Não deixe essas referências apenas na lista geral. Se usar BibLaTeX e quiser evitar duplicar ali uma obra citada somente no anexo, isole as citações do anexo em um ambiente `refsection`; use a referência completa na nota (`\fullcite`) ou imprima a lista local (`\printbibliography`).
 
 ### Índice
 

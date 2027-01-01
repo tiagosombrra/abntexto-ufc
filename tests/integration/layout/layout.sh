@@ -75,6 +75,7 @@ if not match or int(match.group(1)) != 1:
 PY
 
 sh tests/integration/layout/section-hierarchy-evidence.sh
+python3 tests/integration/layout/lettered-items-evidence.py
 sh tests/integration/layout/section-indicator-evidence.sh
 sh tests/integration/layout/section-primary-after-spacing-evidence.sh
 sh tests/integration/layout/subsection-spacing-evidence.sh

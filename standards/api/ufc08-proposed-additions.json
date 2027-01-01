@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_UNRELEASED",
+  "class_sha256": "d8ecf0b27036a9c85482b7ff4b1a7dd4c91c14318c179dd4d6d6ba703eb6e419",
+  "historical_public_api_sha256": "fefff851a649973a91f1f23a9b88cd1ac59a29f70c9ddb41f4c1217572911276",
+  "historical_i18n_inventory_sha256": "ef67bfa810bd138bb261065f75edcb0c98dbcf874ed929f38700fe0876fa0900",
+  "historical_72_id_proof_state": "UNCHANGED",
+  "new_and_retained_identifiers": [
+    {
+      "identifier": "\\ufcArticleAddAuthor",
+      "change": "new opt-in",
+      "translation_scope": "author-provided metadata, no automatic translation",
+      "portuguese_evidence": "tests: valid author pair, empty name and empty note",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    },
+    {
+      "identifier": "\\ufcArticleIdentification",
+      "change": "new opt-in",
+      "translation_scope": "author-provided access identification, no automatic translation",
+      "portuguese_evidence": "tests: present and omitted",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    },
+    {
+      "identifier": "\\ufcPrintArticleUFCFrontMatter",
+      "change": "new opt-in",
+      "translation_scope": "class labels and language selection, content author-provided",
+      "portuguese_evidence": "tests: title-only, summary-only, both, neither, duplicate language",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    },
+    {
+      "identifier": "\\ufcArticlePosttextualHeading",
+      "change": "new opt-in",
+      "translation_scope": "author-supplied complete heading, no automatic translation",
+      "portuguese_evidence": "tests: 12 actual article PDF outline destinations",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    },
+    {
+      "identifier": "\\ufcPrintArticleFrontMatter",
+      "change": "retained unlisted article API",
+      "translation_scope": "class labels / principal language",
+      "portuguese_evidence": "legacy four-page regression; canonical front-block gate",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    },
+    {
+      "identifier": "\\ufcPrintArticleForeignElements",
+      "change": "retained unlisted article API",
+      "translation_scope": "author-provided text; independent optionality",
+      "portuguese_evidence": "canonical two-engine foreign-elements gate",
+      "four_locale_evidence": "PENDING",
+      "formal_api_acceptance": "PENDING"
+    }
+  ],
+  "publication_authorized": false,
+  "note": "Supplemental candidate register; merge into current-public-api and expand future source-bound proof only after four-locale evidence and review. Do not alter historical 72-ID receipts."
+}

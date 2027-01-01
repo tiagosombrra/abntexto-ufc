@@ -93,6 +93,10 @@ It does not establish a separate article-specific rule requiring continuous prim
 
 Therefore a page-start observation is not promoted into a new defect or normative predicate without current authority supporting that requirement.
 
+## Opt-in UFC article presentation
+
+The development candidate exposes an additive route: `\ufcArticleAddAuthor{name}{metadata}`, `\ufcArticleIdentification{text}`, `\ufcPrintArticleUFCFrontMatter{primary-summary}{foreign-title}{foreign-language}{foreign-summary}` and `\ufcArticlePosttextualHeading{title}`. Existing article commands and metadata remain available; authors select one front-block route. The opt-in example is synthetic and exercises independent foreign-element optionality, distinct authorship notes, date ordering, first-page numbering, continuous sections, reduced object titles and final acknowledgments. A successful compilation does not promote proof states; the independent UFC/normative review remains pending. The [candidate API additions](../standards/api/ufc08-proposed-additions.json) remain separate from the historical 72-identifier receipts until the four-locale evidence is established.
+
 ## Proof and implementation policy
 
 `standards/evidence/proof-policy.json` remains conservative: executable validation does not automatically imply `PROVEN`.

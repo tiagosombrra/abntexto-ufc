@@ -18,6 +18,7 @@ sh tests/integration/frontmatter/frontmatter-approval-evidence.sh
 sh tests/integration/frontmatter/frontmatter-errata-evidence.sh
 sh tests/integration/frontmatter/frontmatter-lists-evidence.sh
 sh tests/integration/frontmatter/frontmatter-toc-evidence.sh
+sh tests/integration/frontmatter/frontmatter-toc-links.sh
 sh tests/integration/frontmatter/frontmatter-labels-i18n.sh
 sh tests/integration/frontmatter/profile-locale-matrix.sh
 sh tests/integration/frontmatter/primary-document-locale-matrix.sh
@@ -35,8 +36,22 @@ for engine in pdflatex lualatex; do
         exit 1
       }
     done
+    if [ "$fixture" = "tests/documents/frontmatter-academic-work.tex" ]; then
+      python3 tests/checks/frontmatter/thesis-cover-destination.py frontmatter-academic-work.pdf
+    fi
     if [ "$fixture" = "tests/documents/frontmatter-academic-work.tex" ] && command -v pdftotext >/dev/null 2>&1; then
       python3 tests/checks/frontmatter/frontmatter_definition_alignment.py frontmatter-academic-work.pdf
+      pdftotext -layout frontmatter-academic-work.pdf /tmp/abntexto-ufc-thesis-objects.txt
+      for caption in 'Figura 1 — Figura de teste' 'Tabela 1 — Tabela de teste'; do
+        if [ "$(grep -Fc "$caption" /tmp/abntexto-ufc-thesis-objects.txt)" -ne 2 ]; then
+          echo "Thesis fixture: the caption must appear in the body and its list: $caption"
+          exit 1
+        fi
+      done
+      if [ "$(grep -Fc 'Fonte: Elaboração própria.' /tmp/abntexto-ufc-thesis-objects.txt)" -ne 2 ]; then
+        echo 'Thesis fixture: the figure and table must each include a source.'
+        exit 1
+      fi
     fi
   done
 done
