@@ -36,7 +36,13 @@ Publication-state PR #483 was squash merged as `70398eb3a462e137433e217f0864da7d
 
 Published version tags/releases and their assets must never be rewritten, retargeted or rebuilt. The independent v3.1.0 branch identifies unreleased code in Makefile/class/CTAN draft source while CITATION.cff correctly stays at latest published v3.0.5. Do not inherit human acceptance from older sources. Any future runtime/public-API change belongs to a newly selected unreleased development line.
 
+The current technical checkpoint, maintainer decisions and remaining exact-source/documentary gates are recorded in the linked UFC plan. R07 passed all 22 PR workflows; a green PR is not publication, and institutional endorsement requires its own evidence. Preserve the history and the UNRELEASED machine marker until the exact protected-merge candidate and separate release authorization are verified.
+
 ## Active and historical authority
+
+### UFC convergence (#629) — current checkpoint 2027-01-01
+
+The maintainer requires the final rendered PDF to converge with the three official UFC Word models and the ten listed ABNT standards before release. Follow [the UFC convergence plan](docs/UFC-CONFORMANCE-PLAN.md) and [issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) before continuing release preparation. The earlier tutorial-content contract below is a historical/current baseline to be explicitly reconciled in UFC-02: changing the **actual maintained template content**, not only test fixtures, is mandatory. Preserve an exact-content private comparison corpus (original text, metadata, images, tables, references and other applicable elements); publish full institutional material only with permission. Never commit licensed standards, proprietary fonts, original third-party Word/PDF binaries or generated PDFs. Do not silently weaken the 15–35-page tutorial gate or public API: review and change the contract together with the actual content and distribution tests where necessary. Preserve existing scoped proofs; no historical approval or green CI implies UFC acceptance. Begin with Portuguese three-model equivalence, then seven profiles/four languages and final exact-source review. v3.1.0 remains UNRELEASED and publication_authorized=false. Do not merge concurrent branches or alter release metadata solely to enact this plan.
 
 Current authority consists of:
 
