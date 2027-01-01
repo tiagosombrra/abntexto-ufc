@@ -12,28 +12,8 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-for engine in pdflatex lualatex; do
-  for fixture in $fixtures; do
-    base=$(basename "$fixture" .tex)
-    echo "Validating $fixture with $engine..."
-    for pass in 1 2; do
-      "$engine" $flags "$fixture" > "$tmp_log" 2>&1 || {
-        cat "$tmp_log"
-        exit 1
-      }
-    done
-
-    warnings=$(grep -E 'LaTeX Warning:|Package [^ ]+ Warning:|Class [^ ]+ Warning:|Overfull \\hbox|Overfull \\vbox' "$base.log" | \
-      grep -vF -e 'Class abntexto-ufc Warning: Times New Roman not found; using TeX Gyre Termes' || true)
-    if [ -n "$warnings" ]; then
-      printf '%s\n' "$warnings"
-      echo "Layout validation failed: $base/$engine contains an unrecognized warning or overflow."
-      exit 1
-    fi
-  done
-done
-
-python3 - layout-single-sided.log <<'PY'
+check_layout_metrics() {
+python3 - "$1" <<'PY'
 import re
 import sys
 from pathlib import Path
@@ -65,14 +45,49 @@ def close(name, actual, expected, tolerance=0.06):
 pt_per_cm = 72.27 / 2.54
 pt_per_bp = 72.27 / 72.0
 close('first-line indent', dim('UFC-PARINDENT'), 2.0 * pt_per_cm)
-close('footnote hanging indent', dim('UFC-FOOTNOTE-HANG'), 2.0 * pt_per_cm)
-close('footnote font size', scalar('UFC-FOOTNOTE-FONTSIZE'), 10.0 * pt_per_bp)
-close('footnote single spacing', dim('UFC-FOOTNOTE-BASELINE'), 11.5 * pt_per_bp)
-
-match = re.search(r'UFC-FOOTNOTE-HANGAFTER=(-?[0-9]+)', text)
-if not match or int(match.group(1)) != 1:
-    raise SystemExit('Layout validation: footnote hangafter must be 1.')
+widths = []
+for sample in ('ONE', 'TWO'):
+    prefix = f'UFC-FOOTNOTE-{sample}'
+    mark_width = dim(prefix + '-MARKWIDTH')
+    if mark_width <= 0:
+        raise SystemExit(f'Layout validation: {sample} mark width must be positive.')
+    close(f'{sample} footnote hanging indent', dim(prefix + '-HANG'), mark_width)
+    close(f'{sample} footnote font size', scalar(prefix + '-FONTSIZE'), 10.0 * pt_per_bp)
+    close(f'{sample} footnote single spacing', dim(prefix + '-BASELINE'), 11.5 * pt_per_bp)
+    match = re.search(rf'{prefix}-HANGAFTER=(-?[0-9]+)', text)
+    if not match or int(match.group(1)) != 1:
+        raise SystemExit(f'Layout validation: {sample} footnote hangafter must be 1.')
+    widths.append(mark_width)
+if widths[1] <= widths[0]:
+    raise SystemExit('Layout validation: two-digit mark must be wider than one-digit mark.')
+print(f'LAYOUT-FOOTNOTE-EVIDENCE status=PASS mark_widths_pt={widths} hanging=content-relative')
 PY
+}
+
+for engine in pdflatex lualatex; do
+  for fixture in $fixtures; do
+    base=$(basename "$fixture" .tex)
+    echo "Validating $fixture with $engine..."
+    for pass in 1 2; do
+      "$engine" $flags "$fixture" > "$tmp_log" 2>&1 || {
+        cat "$tmp_log"
+        exit 1
+      }
+    done
+
+    warnings=$(grep -E 'LaTeX Warning:|Package [^ ]+ Warning:|Class [^ ]+ Warning:|Overfull \\hbox|Overfull \\vbox' "$base.log" | \
+      grep -vF -e 'Class abntexto-ufc Warning: Times New Roman not found; using TeX Gyre Termes' || true)
+    if [ -n "$warnings" ]; then
+      printf '%s\n' "$warnings"
+      echo "Layout validation failed: $base/$engine contains an unrecognized warning or overflow."
+      exit 1
+    fi
+    if [ "$base" = layout-single-sided ]; then
+      check_layout_metrics "$base.log"
+    fi
+  done
+done
+
 
 sh tests/integration/layout/section-hierarchy-evidence.sh
 python3 tests/integration/layout/lettered-items-evidence.py
