@@ -2,7 +2,32 @@
 
 This file is the durable human-readable release-state authority for the repository.
 
-## Published release — current GitHub authority
+## Current GitHub authority — v3.1.0 PUBLISHED
+
+| Fact | State |
+|---|---|
+| Latest GitHub release | [`v3.1.0`](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0) |
+| Publication state | `PUBLISHED` |
+| Source SHA | `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` |
+| Source tree | `85b1ad4c048f0499601323bd365a6ffe0bb14296` |
+| Annotated tag | `v3.1.0`, object `12c55c55d9a19097aea22233dd787c96825c11cf` |
+| GitHub Release ID | `507655586` |
+| Published at | `2027-01-02T13:38:24Z` |
+| CTAN | v3.0.5 last confirmed; v3.1.0 NOT_SUBMITTED, no authorization |
+| Active development line | None selected |
+
+The exact tag resolves to the certified source, not a later control commit. UFC-15 control #635 merged at `a626517056db81d83eef575b96055e23bfd80178`; all five [post-merge workflows](https://github.com/tiagosombrra/abntexto-ufc/actions) passed (integration 42/42, release 38/38). The four assets uploaded as a draft matched the frozen original bytes on independent download; server SHA256, IDs and sizes were rechecked after publication.
+
+| Asset | ID | Bytes | SHA256 |
+|---|---:|---:|---|
+| `abntexto-ufc-3.1.0.zip` | 989872292 | 261647 | `5a2e08755a8a9e55989205f8cb685c8e7f1262701c12269283115731597eaa97` |
+| `abntexto-ufc-overleaf-3.1.0.zip` | 989872288 | 706316 | `1d33a14695d1a73eca9e57da9d10bb270f8b5d0e18ce6ec513ca9633ab837174` |
+| `abntexto-ufc-template-3.1.0.zip` | 989872284 | 679446 | `d74d95e0cf1e4f377b51cddbd966ccf167da7431deadc4de46b6a423838773fb` |
+| `SHA256SUMS` | 989872281 | 285 | `bb4025369f72178e2dee04aa38486957eacb0d87920b00168265791236811b72` |
+
+The 28 PDF/A-2b files, 972 pages and 72 bounded API proofs do not establish institutional endorsement. The maintainer accepted the R07 PDF set and reported opinions approved, but originals are not archived. The prior machine receipt is byte-preserved under `release/history/v3/v3.0.5-release-candidate.json`. All dated sections below are historical, not current state.
+
+## Prior v3.0.5 receipt — historical GitHub authority
 
 | Fact | State |
 |---|---|
@@ -32,7 +57,7 @@ The annotated Git tag resolves to exactly the certified release-source commit `3
 
 Retained original distribution artifact `11670527758`; archive ZIP SHA256 `ed4eb70d1b06e09c38e70b35d505e552c90f72c9d3cc982874b79f0f2020df1c`. All four asset digests above match their original independent certification. GitHub URL: https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5.
 
-## v3.1.0 development — not published
+## Historical v3.1.0 development and freeze
 
 ### UFC-15 GitHub publication authorization (2027-01-02)
 

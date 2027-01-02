@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from release_freeze_contract import validate_candidate, validate_frozen_source  # noqa: E402
+from release_freeze_contract import validate_published, validate_published_source  # noqa: E402
 LOCALES = ("pt-BR", "en", "es", "fr")
 SOURCE = "standards/api/i18n-coverage-inventory.json"
 RELEASE = "release/v3-release-candidate.json"
@@ -71,21 +71,21 @@ def audit_copy(copies: dict, label: str) -> int:
 
 def audit_release(marker: dict, site: str) -> None:
     published = marker.get("published_release", {})
-    require(published.get("version") == "3.0.5" and published.get("tag") == "v3.0.5"
+    require(published.get("version") == "3.1.0" and published.get("tag") == "v3.1.0"
             and published.get("immutable_by_project_policy") is True,
             "published_release_changed")
-    validate_candidate(marker)
-    validate_frozen_source(marker)
-    require('data-version="published">v3.0.5</code>' in site
-            and 'data-version="development">v3.1.0</code>' in site,
+    validate_published(marker)
+    validate_published_source()
+    require('data-version="published">v3.1.0</code>' in site
+            and 'data-version="ctan">v3.0.5</code>' in site,
             "homepage_release_labels_drift")
-    require('href="https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5"' in site,
+    require('href="https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0"' in site,
             "stable_release_link_drift")
     require('href="https://github.com/tiagosombrra/abntexto-ufc/blob/main/docs/USER-GUIDE.md"' in site,
             "development_guide_link_drift")
     # These are exact critical URL identities, NOT external URL reachability checks.
     for url in (
-        "https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5",
+        "https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0",
         "https://github.com/tiagosombrra/abntexto-ufc/blob/main/docs/USER-GUIDE.md",
     ):
         parsed = urlparse(url)
@@ -121,15 +121,13 @@ def negative_controls(payload: dict, marker: dict, site: str) -> int:
 
     def unauthorized_release():
         copy_marker = copy.deepcopy(marker)
-        candidate = copy_marker["next_development_candidate"]
-        candidate["publication_authorized"] = True
-        candidate.pop("github_publication_authorization", None)
+        copy_marker["ctan_next_release"]["submission_authorized"] = True
         audit_release(copy_marker, site)
     cases.append(unauthorized_release)
 
     def released_wrong_html():
-        audit_release(marker, site.replace('data-version="published">v3.0.5</code>',
-                                           'data-version="published">v3.1.0</code>'))
+        audit_release(marker, site.replace('data-version="published">v3.1.0</code>',
+                                           'data-version="published">v3.0.5</code>'))
     cases.append(released_wrong_html)
 
     for case in cases:

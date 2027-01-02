@@ -17,7 +17,7 @@ if str(TESTS_DIR) not in sys.path:
 
 from path_resolver import ROOT  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from release_freeze_contract import validate_candidate, validate_frozen_source, selftest  # noqa: E402
+from release_freeze_contract import validate_candidate, selftest, validate_published, validate_published_source, publication_selftest  # noqa: E402
 HISTORICAL_STATE = ROOT / "release" / "history" / "v3" / "v3-roadmap.json"
 HISTORICAL_V302 = ROOT / "release" / "history" / "v3" / "v3.0.2-release-candidate.json"
 HISTORICAL_V303 = ROOT / "release" / "history" / "v3" / "v3.0.3-release-candidate.json"
@@ -133,7 +133,15 @@ def main() -> int:
     if receipt_v304.get("ctan_follow_up_issue") != 356:
         return fail("historical v3.0.4 snapshot must preserve CTAN follow-up issue #356")
 
-    marker = load_json(ACTIVE_MARKER)
+    current = load_json(ACTIVE_MARKER)
+    try:
+        validate_published(current)
+        validate_published_source()
+        negatives = publication_selftest(current)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        return fail(str(exc))
+    # Retain the complete prior governance contract on its byte-preserved receipt.
+    marker = load_json(ROOT / current["historical_release_state"])
     if marker.get("schema_version") != 29:
         return fail("published v3.0.5 marker must use schema version 29")
     if marker.get("lifecycle") != "published-release-marker":
@@ -154,7 +162,6 @@ def main() -> int:
     if active_line == "3.1.0":
         try:
             validate_candidate(marker)
-            validate_frozen_source(marker)
             if marker["next_development_candidate"]["candidate_state"] == "FROZEN":
                 print(
                     "V310-FREEZE-EVIDENCE status=PASS candidate_state=FROZEN "
@@ -448,7 +455,7 @@ def main() -> int:
         return fail("RELEASE-STATE.md must not report CTAN publication as pending after external confirmation")
 
     print(
-        "RELEASE-GOVERNANCE-EVIDENCE status=PASS "
+        "HISTORICAL-RELEASE-GOVERNANCE-EVIDENCE status=PASS "
         "published_release=3.0.5 publication_state=published "
         "source_sha=30ff9b7bc777db28584fce7e96930e748ee1a661 "
         f"release_id=410584912 active_development_line={marker.get('active_development_line') or 'none'} "
@@ -460,6 +467,15 @@ def main() -> int:
         "ctan_v305_published_date=2026-10-13 "
         "current_authority=docs/RELEASE-STATE.md"
     )
+    print(
+        "RELEASE-GOVERNANCE-EVIDENCE status=PASS published_release=3.1.0 "
+        "publication_state=published source_sha=6ce8000ffcd0c1821fcf71d34fd88dd8d673e666 "
+        "release_id=507655586 active_development_line=none ctan_v310_state=not_submitted "
+        "ctan_v305_state=published ctan_v305_acceptance=accepted "
+        f"negative_controls={negatives} current_authority=docs/RELEASE-STATE.md"
+    )
+    for path in (AGENTS, STATUS):
+        require_tokens(path, ("v3.1.0", "507655586", "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666"))
     return 0
 
 

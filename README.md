@@ -4,9 +4,9 @@ Classe LaTeX comunitária para trabalhos acadêmicos da Universidade Federal do 
 
 > **Status institucional:** este é um projeto comunitário. Ele não é um template oficial ou homologado pela UFC, salvo manifestação institucional explícita em sentido contrário.
 
-> **Prioridade da v3.1.0:** a convergência normativa e visual com os três modelos Word oficiais da UFC, incluindo o preenchimento dos templates e a comparação dos PDFs finais, está em desenvolvimento. A candidata R07 passou nas verificações automatizadas do PR #633; o fechamento documental e a certificação da fonte final ainda precedem a publicação. Acompanhe [o plano UFC-01 a UFC-12](docs/UFC-CONFORMANCE-PLAN.md) e [a issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629). CI aprovado não significa homologação institucional.
+> **v3.1.0:** a convergência normativa e visual e a revisão da candidata foram concluídas no escopo técnico documentado. A [release v3.1.0](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0) foi publicada em 02/01/2027. Consulte [o plano UFC](docs/UFC-CONFORMANCE-PLAN.md) e [a issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) para os limites e pendências documentais. CI e aceite do mantenedor não significam homologação institucional.
 
-> **Versões:** a última versão publicada é a **v3.0.5**. A **v3.1.0 está em desenvolvimento**, sem tag, Release pública ou publicação CTAN. Os exemplos de internacionalização identificados como v3.1.0 abaixo se referem ao código de desenvolvimento (`main`), não aos ZIPs já publicados. Para uso acadêmico em produção, prefira o ZIP correspondente a uma [Release publicada](https://github.com/tiagosombrra/abntexto-ufc/releases).
+> **Versões:** a última versão publicada no GitHub é a **v3.1.0**; no CTAN, a última versão confirmada continua sendo a **v3.0.5**. A v3.1.0 ainda não foi submetida ao CTAN. Para trabalhos acadêmicos, utilize os ZIPs da [release publicada](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0) e confirme as exigências específicas de seu curso.
 
 ## Acesso rápido
 
@@ -35,15 +35,15 @@ O `abntexto-ufc` organiza em uma única classe LaTeX:
 - validadores Web/Lite e CLI/Deep;
 - distribuição separada para CTAN, uso local e Overleaf.
 
-O projeto usa uma única API pública canônica em inglês, sem traduzir nomes de comandos e opções. O português é o idioma padrão. Na linha **v3.1.0 em desenvolvimento**, o idioma principal e os rótulos gerados pela classe podem ser configurados para português, inglês, espanhol e francês. Isso **não traduz automaticamente** o texto do autor, dados bibliográficos nem nomes oficiais de instituições.
+O projeto usa uma única API pública canônica em inglês, sem traduzir nomes de comandos e opções. O português é o idioma padrão. Na linha **v3.1.0**, o idioma principal e os rótulos gerados pela classe podem ser configurados para português, inglês, espanhol e francês. Isso **não traduz automaticamente** o texto do autor, dados bibliográficos nem nomes oficiais de instituições.
 
 ## Comece em poucos minutos
 
-1. **Escolha uma versão:** para um trabalho a ser entregue, use a [v3.0.5 publicada](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5). A `main` documenta recursos **v3.1.0 ainda não publicados**, destinados a avaliação e desenvolvimento.
-2. **Escolha o ambiente:** no Overleaf, importe o ZIP `abntexto-ufc-overleaf-3.0.5.zip`; localmente, extraia `abntexto-ufc-template-3.0.5.zip` e prepare TeX Live, `abntexto` e Biber. Preserve o conteúdo das pastas.
+1. **Escolha uma versão:** use a [v3.1.0 publicada no GitHub](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0); a versão CTAN permanece 3.0.5 até atualização confirmada.
+2. **Escolha o ambiente:** no Overleaf, importe o ZIP `abntexto-ufc-overleaf-3.1.0.zip`; localmente, extraia `abntexto-ufc-template-3.1.0.zip` e prepare TeX Live, `abntexto` e Biber. Preserve o conteúdo das pastas.
 3. **Edite e confira:** escolha `type`, preencha `\ufcsetup{...}`, substitua os arquivos de exemplo, compile e revise o PDF inteiro. Use o [guia passo a passo](docs/USER-GUIDE.md) para os sete perfis e os comandos opcionais.
 
-O uso de `main` **não atualiza** automaticamente uma instalação publicada da v3.0.5; configurações de `document-language=en|es|fr` e a correção de listagens aninhadas descritas abaixo pertencem à v3.1.0 em desenvolvimento.
+O uso de `main` **não atualiza** automaticamente uma instalação publicada. Para recursos da v3.1.0, use os arquivos completos da release v3.1.0, sem misturar versões.
 
 ## Para quem é
 
@@ -123,15 +123,15 @@ Texto do trabalho.
 \end{document}
 ```
 
-Para testar a configuração da v3.1.0 nos quatro idiomas, utilize também os [quatro exemplos mínimos TeX](examples/quickstart/README.md). Cada um terá um PDF real e um recibo SHA-bound no workflow P0.9; são exemplos de desenvolvimento, não material da release v3.0.5.
+Para testar a configuração da v3.1.0 nos quatro idiomas, utilize também os [quatro exemplos mínimos TeX](examples/quickstart/README.md). Os PDFs e recibos do workflow P0.9 são evidências didáticas separadas dos ZIPs da release.
 
 Para aprender pelo exemplo completo, use `template/main.tex`. Ele é um TCC tutorial: mostra o fluxo real de edição e usa os recursos principais no contexto em que aparecem. Nos bundles de Template e Overleaf, essa fonte mantém `coat-of-arms=true`, inclui `assets/institutional/ufc-coat-of-arms.png` e vem acompanhada de `abntexto-ufc-reference.pdf`, gerado a partir da mesma fonte distribuída.
 
-Na linha v3.1.0 em desenvolvimento, os exemplos mantidos de projeto e artigo são `template/research-project.tex` e `template/scientific-article.tex`. Compile localmente com `make DOCUMENT=research-project compile` ou `make DOCUMENT=scientific-article compile`. São exemplos sintéticos, com elementos estruturais correspondentes aos perfis: não reproduzem o conteúdo integral dos modelos Word da UFC nem substituem o guia institucional. O TCC tutorial demonstra elementos pré-textuais opcionais que podem ser removidos conforme o trabalho; a ficha catalográfica visual continua facultativa no depósito UFC.
+Na linha v3.1.0, os exemplos mantidos de projeto e artigo são `template/research-project.tex` e `template/scientific-article.tex`. Compile localmente com `make DOCUMENT=research-project compile` ou `make DOCUMENT=scientific-article compile`. São exemplos sintéticos, com elementos estruturais correspondentes aos perfis: não reproduzem o conteúdo integral dos modelos Word da UFC nem substituem o guia institucional. O TCC tutorial demonstra elementos pré-textuais opcionais que podem ser removidos conforme o trabalho; a ficha catalográfica visual continua facultativa no depósito UFC.
 
 Para consulta sem inflar o TCC, use [docs/USER-GUIDE.md](docs/USER-GUIDE.md) e [docs/COMMAND-REFERENCE.md](docs/COMMAND-REFERENCE.md). Casos extremos e cobertura normativa permanecem em `tests/` e `standards/`, não no texto acadêmico do tutorial.
 
-## Idiomas e internacionalização — somente v3.1.0 em desenvolvimento
+## Idiomas e internacionalização — somente v3.1.0
 
 A internacionalização é opt-in: `document-language=pt|en|es|fr` seleciona o idioma principal e os textos automáticos cobertos pela classe, enquanto `labels-language=pt|en|es|fr` permite escolher separadamente os nove títulos pré-textuais gerais. Se não informar um idioma, o comportamento legado permanece em português. Os **identificadores dos comandos LaTeX continuam em inglês**.
 
@@ -204,7 +204,7 @@ O CLI/Deep usa ferramentas locais como Poppler e, quando disponível, veraPDF pa
 
 ## Perguntas frequentes e diagnóstico
 
-**Posso usar a v3.1.0 em um trabalho para entrega?** Ela ainda é uma prévia de desenvolvimento, sem Release ou CTAN próprios. Para depósito acadêmico, prefira a v3.0.5 publicada e confirme os requisitos atuais do curso e do programa.
+**Posso usar a v3.1.0 em um trabalho para entrega?** A versão está disponível no GitHub; confirme os requisitos atuais do curso e do programa. O CTAN ainda fornece a v3.0.5.
 
 **A ficha catalográfica visual é obrigatória na UFC?** Não para TCC, dissertação e tese: segundo a [FAQ do Sistema de Bibliotecas](https://biblioteca.ufc.br/pt/perguntas-frequentes/ficha-catalografica-2/) e a Instrução Normativa Conjunta nº 2/2026, ela é **facultativa**; sua ausência não impede aprovação ou depósito. A classe oferece a inclusão opcional, mas não gera automaticamente a ficha institucional.
 

@@ -24,10 +24,10 @@ wcag_contrast_ratio = browser_utils["wcag_contrast_ratio"]
 READMES = {"pt-BR": "README completo", "en": "Full README", "es": "README completo", "fr": "README complet"}
 
 VERSION_LABELS = {
-    "pt-BR": ("Estado das versões", "Versão publicada:", "Em desenvolvimento:"),
-    "en": ("Release status", "Published version:", "In development:"),
-    "es": ("Estado de las versiones", "Versión publicada:", "En desarrollo:"),
-    "fr": ("Statut des versions", "Version publiée :", "En développement :"),
+    "pt-BR": ("Estado das versões", "Versão publicada:", "CTAN:"),
+    "en": ("Release status", "Published version:", "CTAN:"),
+    "es": ("Estado de las versiones", "Versión publicada:", "CTAN:"),
+    "fr": ("Statut des versions", "Version publiée :", "CTAN :"),
 }
 
 EXPECTED = {
@@ -46,22 +46,22 @@ FAQ_EXPECTED = {
     "pt-BR": (
         "Ajuda para começar e dúvidas frequentes",
         ("Qual ZIP devo usar?", "Por que o validador pede revisão manual?", "O que verificar se a compilação falhar?"),
-        "Baixar a v3.0.5 publicada", "Guia da linha em desenvolvimento (em português)",
+        "Baixar a v3.1.0 publicada", "Guia do usuário (em português)",
     ),
     "en": (
         "Getting started and frequently asked questions",
         ("Which ZIP should I use?", "Why does the validator require manual review?", "What should I check if compilation fails?"),
-        "Download published v3.0.5", "Development-branch guide (Portuguese)",
+        "Download published v3.1.0", "User guide (Portuguese)",
     ),
     "es": (
         "Primeros pasos y preguntas frecuentes",
         ("¿Qué archivo ZIP debo utilizar?", "¿Por qué el validador solicita revisión manual?", "¿Qué revisar si falla la compilación?"),
-        "Descargar v3.0.5 publicada", "Guía de la rama en desarrollo (en portugués)",
+        "Descargar v3.1.0 publicada", "Guía del usuario (en portugués)",
     ),
     "fr": (
         "Premiers pas et questions fréquentes",
         ("Quelle archive ZIP utiliser ?", "Pourquoi le validateur demande-t-il une vérification manuelle ?", "Que vérifier si la compilation échoue ?"),
-        "Télécharger la version publiée v3.0.5", "Guide de la branche en développement (en portugais)",
+        "Télécharger la version publiée v3.1.0", "Guide utilisateur (en portugais)",
     ),
 }
 def fail(reason):
@@ -80,10 +80,10 @@ def snapshot(browser):
         releaseHeading: document.querySelector('[data-i18n="releaseStateHeading"]').textContent,
         publishedLabel: document.querySelector('[data-i18n="publishedVersionLabel"]').textContent,
         publishedText: document.querySelector('[data-i18n="publishedVersionText"]').textContent,
-        developmentLabel: document.querySelector('[data-i18n="developmentVersionLabel"]').textContent,
-        developmentText: document.querySelector('[data-i18n="developmentVersionText"]').textContent,
+        ctanLabel: document.querySelector('[data-i18n="ctanVersionLabel"]').textContent,
+        ctanText: document.querySelector('[data-i18n="ctanVersionText"]').textContent,
         publishedVersion: document.querySelector('code[data-version="published"]').textContent,
-        developmentVersion: document.querySelector('code[data-version="development"]').textContent,
+        ctanVersion: document.querySelector('code[data-version="ctan"]').textContent,
         originalLinks: Array.from(document.querySelectorAll("a")).map(x=>x.getAttribute("href")),
         fileNames: Array.from(document.querySelectorAll("code")).map(x=>x.textContent),
         helpHeading: document.querySelector('[data-i18n="helpHeading"]').textContent,
@@ -214,12 +214,12 @@ def main():
                 fail(f"locale={locale} observed={item!r}")
             if item["readmeLabel"] != READMES[locale]:
                 fail("untranslated_readme_link:"+locale)
-            if (item["releaseHeading"],item["publishedLabel"],item["developmentLabel"]) != VERSION_LABELS[locale]:
+            if (item["releaseHeading"],item["publishedLabel"],item["ctanLabel"]) != VERSION_LABELS[locale]:
                 fail("untranslated_release_status:"+locale)
-            if (item["publishedVersion"],item["developmentVersion"]) != ("v3.0.5","v3.1.0"):
+            if (item["publishedVersion"],item["ctanVersion"]) != ("v3.1.0","v3.0.5"):
                 fail("untrusted_release_version:"+locale)
-            if "Releases" not in item["publishedText"] or "v3.0.5" not in item["developmentText"]:
-                fail("development_misrepresented_as_download:"+locale)
+            if "Releases" not in item["publishedText"] or "v3.0.5" not in item["ctanText"]:
+                fail("ctan_misrepresented_as_download:"+locale)
             if len(item["description"])<30 or not item["disclaimer"] or not item["footer"] or item["contentReady"]<30:
                 fail("incomplete_visible_translation:"+locale)
             if set(item["originalLinks"]) != {
@@ -228,7 +228,7 @@ def main():
                 "https://github.com/tiagosombrra/abntexto-ufc",
                 "https://github.com/tiagosombrra/abntexto-ufc#readme",
                 "https://github.com/tiagosombrra/abntexto-ufc/issues",
-                "https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5",
+                "https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0",
                 "https://github.com/tiagosombrra/abntexto-ufc/blob/main/docs/USER-GUIDE.md",
             }:
                 fail("canonical_urls_changed:"+locale)
@@ -248,7 +248,7 @@ def main():
             ):
                 fail("faq_missing_or_untranslated:"+locale)
             if "v3.0.5" not in item["faq"][0]["answer"] or "v3.1.0" not in item["faq"][0]["answer"]:
-                fail("published_development_boundary_lost:"+locale)
+                fail("published_ctan_boundary_lost:"+locale)
             # Native disclosure must actually expand in Chromium, not just exist in HTML.
             browser.click(".help details:first-of-type summary")
             if browser.execute("return !document.querySelector('.help details').open;"):
@@ -310,7 +310,7 @@ def main():
                 "return document.querySelector('#home-return').getAttribute('href');"
             ) != "../?lang="+locale:
                 fail("roundtrip_return_link_lost_locale:"+locale)
-            samples[locale]={"lang":item["lang"],"heading":item["heading"],"description":item["description"],"disclaimer":item["disclaimer"],"published":item["publishedVersion"],"development":item["developmentVersion"]}
+            samples[locale]={"lang":item["lang"],"heading":item["heading"],"description":item["description"],"disclaimer":item["disclaimer"],"published":item["publishedVersion"],"ctan":item["ctanVersion"]}
         # Continue the existing homepage selector tests from the homepage, not
         # from the validator reached at the end of the round-trip matrix.
         browser.navigate(f"http://127.0.0.1:{server.server_port}/index.html?lang=fr")

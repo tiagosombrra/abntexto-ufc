@@ -18,31 +18,22 @@ Priority on disagreement: **current Git/GitHub facts > machine release receipt >
 
 | Fact | Current state |
 |---|---|
-| Published release | `v3.0.5` — 2026-10-12T12:42:11Z |
-| Published v3.0.5 source | `30ff9b7bc777db28584fce7e96930e748ee1a661` — annotated tag object `a3648d5b1ff572f502bb25ef11dc534df7a664d4` |
-| GitHub Release ID | `410584912` |
+| Published GitHub release | `v3.1.0` — 2027-01-02T13:38:24Z |
+| Certified source | `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` |
+| Annotated tag object | `12c55c55d9a19097aea22233dd787c96825c11cf` |
+| GitHub Release ID | `507655586` |
 | Canonical branch | `main`; resolve SHA dynamically |
-| Repository lifecycle | GitHub v3.0.5 `PUBLISHED` and fully certified on main `70398eb3a462e137433e217f0864da7d96ac4b44`; CTAN v3.0.5 `PUBLISHED/ACCEPTED` on the main CTAN server, 2026-10-13, verified by maintainer email and official catalogue, tracked in issue #484 |
-| Active development line | `v3.1.0` — selected under issue #489, `FROZEN`; GitHub publication authorized, pending control CI; CTAN not authorized |
-| Completed GitHub release-control | issue #475 / PR #483; metadata correction issue #369 completed; source issue #471 / PR #472 historical |
-| Completed v3.0.4 release issue | issue #353 |
-| CTAN follow-up | issue #484 — v3.0.5 `PUBLISHED/ACCEPTED` (official CTAN team installation confirmation dated 2026-10-13 and catalogue listing Version 3.0.5; mirror propagation and announcement not independently confirmed), exact canonical GitHub asset ID `633747960` SHA256 `b57e2f4f17d5a707e93a30f5fe701f0f14606fc39c01d6f09b6e8a3781e652e8`; issue #356 is completed historical v3.0.4 |
-| Repository maintenance roadmap | issue #359 — active; current map in `docs/REPOSITORY-MAINTENANCE.md` |
-| Selected next development line | v3.1.0 FROZEN (#489), v3.0.5 GitHub/CTAN receipts immutable, no inherited release approval |
-| Workflow lifecycle | Static Contract, Linux Integration, Linux Release Check and Pages are permanent distinct workflows |
-| Branch hygiene | `main` plus only active short-lived PR branches; merged heads auto-delete |
+| CTAN | v3.0.5 PUBLISHED/ACCEPTED (2026-10-13, issue #484); v3.1.0 NOT_SUBMITTED |
+| Active development line | None selected |
+| Maintenance roadmap | #359; UFC-16 reconciles publication and old tracking items |
 
-Publication-state PR #483 was squash merged as `70398eb3a462e137433e217f0864da7d96ac4b44` (tree `54e221ec34a61c9c5b7b691b9e41b19f634a55a9`). Its exact merged commit passed Static `38260799693`, **full** Linux Integration `38260799760` (`SCOPE=complete PASS=42 FAIL=0 SKIP=0`, including Web/Lite E2E), Linux Release Check `38260799764` (`SCOPE=complete PASS=38 FAIL=0 SKIP=0`, CTAN pkgcheck 4.1.2). These are mandatory release-closeout receipts, not a CTAN submission confirmation. CTAN `v3.0.5` was submitted through the recognized-maintainer CTAN upload form at 2026-10-13 11:14 CEST (issue #484 comment `6142389236`). It is now **PUBLISHED/ACCEPTED**: Petra Rübe-Pugliese of the CTAN team confirmed installation on the main server in her 2026-10-13 14:30 CEST email, and the official public package page displays Version 3.0.5 (issue #484 comment `6149595933`). CTAN indicated up to 24 hours for mirror propagation and a later announcement; neither is claimed verified yet. Historical GitHub tag/assets and accepted source remain immutable.
-
-Published version tags/releases and their assets must never be rewritten, retargeted or rebuilt. The independent v3.1.0 branch identifies unreleased code in Makefile/class/CTAN draft source while CITATION.cff correctly stays at latest published v3.0.5. Do not inherit human acceptance from older sources. Any future runtime/public-API change belongs to a newly selected unreleased development line.
-
-The current technical checkpoint, maintainer decisions and remaining exact-source/documentary gates are recorded in the linked UFC plan. R07 passed all 22 PR workflows; a green PR is not publication, and institutional endorsement requires its own evidence. Preserve the frozen source and original assets. The maintainer authorized GitHub publication on 2027-01-02; actual publication requires exact protected control-plane certification. CTAN remains separately unauthorized.
+Preserve exact release assets and all prior receipts; published releases and their assets must never be rewritten, retargeted or rebuilt. The historical v3.0.5 receipt is preserved byte for byte in `release/history/v3/v3.0.5-release-candidate.json`. CTAN remains independent and requires its own decision. No new runtime/API development line selected. See [current release state](docs/RELEASE-STATE.md).
 
 ## Active and historical authority
 
-### UFC convergence (#629) — current checkpoint 2027-01-01
+### UFC convergence (#629) — current checkpoint 2027-01-02
 
-The maintainer requires the final rendered PDF to converge with the three official UFC Word models and the ten listed ABNT standards before release. Follow [the UFC convergence plan](docs/UFC-CONFORMANCE-PLAN.md) and [issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) before continuing release preparation. The earlier tutorial-content contract below is a historical/current baseline to be explicitly reconciled in UFC-02: changing the **actual maintained template content**, not only test fixtures, is mandatory. Preserve an exact-content private comparison corpus (original text, metadata, images, tables, references and other applicable elements); publish full institutional material only with permission. Never commit licensed standards, proprietary fonts, original third-party Word/PDF binaries or generated PDFs. Do not silently weaken the 15–35-page tutorial gate or public API: review and change the contract together with the actual content and distribution tests where necessary. Preserve existing scoped proofs; no historical approval or green CI implies UFC acceptance. Begin with Portuguese three-model equivalence, then seven profiles/four languages and final exact-source review. v3.1.0 is FROZEN and GitHub publication is explicitly authorized pending protected control certification. CTAN is separately unauthorized. Do not merge concurrent branches or substitute newly built release bytes.
+The v3.1.0 publication is verified; follow [the UFC convergence plan](docs/UFC-CONFORMANCE-PLAN.md) for the documented technical scope and outstanding archival issues. Preserve the official-source private corpus and licensed standards. The maintainer visual acceptance and publication authorization are source-bound; no green CI or reported opinion grants institutional endorsement. No tag or release asset substitutions. CTAN v3.1.0 is not submitted.
 
 Current authority consists of:
 
@@ -94,23 +85,7 @@ Distribution regression must extract Template and Overleaf, rebuild their exact 
 
 There is exactly one root machine receipt path: `release/v3-release-candidate.json`.
 
-The current GitHub release is **published v3.0.5**, distinct from the source-authoritative freeze-control and documentation commits:
-
-- `lifecycle = published-release-marker`, `schema_version = 29`;
-- `release_line = 3.0.5`, `candidate_state = FROZEN`, `candidate_sha = 30ff9b7bc777db28584fce7e96930e748ee1a661`;
-- `publication_authorized = true`, `publication_state = PUBLISHED`, `active_development_line = null`;
-- GitHub Release ID `410584912`, published `2026-10-12T12:42:11Z`, `draft=false`;
-- annotated tag `v3.0.5`, Git object `a3648d5b1ff572f502bb25ef11dc534df7a664d4`, peeled commit `30ff9b7bc777db28584fce7e96930e748ee1a661`;
-- exact seven-profile review `11670542808` approved 2026-10-10; certified distribution artifact `11670527758`;
-- all four immutable GitHub assets server-side SHA256 verified (see `docs/RELEASE-STATE.md`);
-- GitHub publication COMPLETE. CTAN v3.0.5 `NOT_SUBMITTED`, previous confirmed CTAN v3.0.4 still published/accepted under issue #356;
-- issue #475 owns release-control closeout; #369 handles CTAN metadata requirements; no next development line selected.
-
-Do not rewrite either published v3.0.4 or v3.0.5 assets/tags. The `main` publication-state control commit is **not** the `v3.0.5` source SHA.
-
-The embedded published-release receipt for v3.0.4 remains immutable and continues to bind source `7e176fd5472925b519d469a9a756330f4851f0b3`, Static #675, Linux #582, Linux Release run `35510145977`, CTAN `pkgcheck 4.1.0`, explicit maintainer visual acceptance, annotated tag identity and published asset digests.
-
-Historically, Phase 10B finalized the release source; subsequent exact-source validation, human ACCEPT, freeze PR #481 and published GitHub Release #410584912 completed those dependencies.
+The current GitHub release is **published v3.1.0**. The current machine marker uses schema 30, with `publication_state = PUBLISHED`, `candidate_state = FROZEN` and no active development line. CTAN v3.1.0 remains NOT_SUBMITTED; v3.0.5 is the last independently confirmed CTAN version. The main control commit is not the source of the published tag. Previous v3.0.5, v3.0.4 and earlier receipts and assets remain immutable (issue #475, issue #356, 2026-09-22).
 
 Completed release machine receipts belong under `release/history/v3/`; completed publication narrative belongs under `docs/history/v3/release/`. The exact published CTAN archive for v3.0.4 was submitted on 2026-09-20 under issue #356; the official CTAN-ann update confirmed v3.0.4 publication on 2026-09-22. The submitted bytes remain immutable and must not be rebuilt or replaced.
 
