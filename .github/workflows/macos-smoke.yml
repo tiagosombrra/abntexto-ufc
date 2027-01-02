@@ -55,7 +55,7 @@ jobs:
           persist-credentials: false
 
       - name: Install pinned TeX Live 2026
-        uses: zauguin/install-texlive@c9f3ea3d51b2e04d092c4f9d208a19542d5dabcf # v4.5.0
+        uses: zauguin/install-texlive@fa045554710d6b4e26d4fe1bb398e2f8cf21ce95 # v4.5.1
         with:
           texlive_version: '2026'
           cache_version: macos-portability-v1
