@@ -4,6 +4,10 @@ Documento versionado do plano; [issue #629](https://github.com/tiagosombrra/abnt
 
 **Decisão do mantenedor, 2026-11-26:** antes de publicar a v3.1.0, alinhar os PDFs aos modelos Word oficiais da UFC e às dez NBRs informadas pela Biblioteca. A equivalência do preenchimento dos documentos é obrigatória: substituir/reorganizar o texto, os metadados, os exemplos, as figuras/quadros/tabelas e as referências dos templates mantidos, não apenas corrigir a classe ou produzir fixtures de teste. O PDF final é a evidência central. Este plano complementa e altera a prioridade de #489/#488; #359, #555 e #507 devem apontar para ele. Nenhum aceite/publicação é autorizado.
 
+## UFC-13 e UFC-14 — checkpoint de 02/01/2027
+
+UFC-12 incorporada à main por merge protegido da PR #633. UFC-13 certificada no SHA exato `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666`: 16 workflows aprovados, 42 testes de integração e 38 de release, 28 PDF/A, 972 páginas e 72 APIs. UFC-14 autorizada pelo mantenedor para congelamento formal e CI de controle, sem autorização de publicação. O recibo em [release/v3-release-candidate.json](../release/v3-release-candidate.json) fixa a fonte e os quatro ativos originais. O parecer informado como aprovado ainda requer arquivamento dos originais; não alegar homologação institucional. Os checkpoints seguintes são históricos.
+
 ## Checkpoint de fechamento técnico — 2027-01-01
 
 **Candidata R07:** PR [#633](https://github.com/tiagosombrra/abntexto-ufc/pull/633), fonte `f5aebde7f772fbd513ff81cdae24305f87b4e376`, árvore `5ee6c3f4016ca67f5faa28d1f4f99f8568f5bb5b`. Classe SHA-256 `11615a9a9ec2a9a8f81fa26b0090dfb0fa496ace3820cefd4c8ed1e2a3a7b159`. A R07 apenas atualiza o teste de notas de rodapé; classe igual à R06. A main permanece `7849317843be782836b9636801b269a381be3c15`.

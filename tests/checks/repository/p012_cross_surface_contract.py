@@ -6,10 +6,13 @@ import copy
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+from release_freeze_contract import validate_candidate, validate_frozen_source  # noqa: E402
 LOCALES = ("pt-BR", "en", "es", "fr")
 SOURCE = "standards/api/i18n-coverage-inventory.json"
 RELEASE = "release/v3-release-candidate.json"
@@ -68,15 +71,11 @@ def audit_copy(copies: dict, label: str) -> int:
 
 def audit_release(marker: dict, site: str) -> None:
     published = marker.get("published_release", {})
-    candidate = marker.get("next_development_candidate", {})
     require(published.get("version") == "3.0.5" and published.get("tag") == "v3.0.5"
             and published.get("immutable_by_project_policy") is True,
             "published_release_changed")
-    require(candidate.get("version") == "3.1.0"
-            and candidate.get("candidate_state") == "UNRELEASED"
-            and candidate.get("publication_authorized") is False
-            and candidate.get("maintainer_visual_acceptance") is False,
-            "release_lock_changed")
+    validate_candidate(marker)
+    validate_frozen_source(marker)
     require('data-version="published">v3.0.5</code>' in site
             and 'data-version="development">v3.1.0</code>' in site,
             "homepage_release_labels_drift")

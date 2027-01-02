@@ -191,10 +191,111 @@
     "tracking_issue": 489,
     "parent_roadmap_issue": 488,
     "entry_main_sha": "020ed29054445003273130fc96a9ab3261ff0803",
-    "current_change": "release-source-metadata-preparation",
-    "candidate_state": "UNRELEASED",
+    "current_change": "release-control-freeze",
+    "candidate_state": "FROZEN",
     "publication_authorized": false,
-    "maintainer_visual_acceptance": false,
-    "notes": "Separate v3.1.0 development line; frozen GitHub+CTAN v3.0.5 source/tag/assets and acceptance receipts remain authoritative. Package-source metadata is prepared separately from release decisions. This candidate is not approved for public release."
+    "maintainer_visual_acceptance": true,
+    "notes": "Exact v3.1.0 source frozen by maintainer decision; publication remains unauthorized. Published v3.0.5 history is immutable.",
+    "freeze_receipt": {
+      "source_sha": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+      "tree_sha": "85b1ad4c048f0499601323bd365a6ffe0bb14296",
+      "class_sha256": "1d897fb603ba3fbd98a0df70fe20b8da95611df227ce82f072e18be22cad2b94",
+      "maintainer_decision": "FREEZE_APPROVED",
+      "maintainer_decision_date": "2027-01-02",
+      "visual_review": {
+        "state": "R07_ALL_PDFS_ACCEPTED",
+        "r07_sha": "f5aebde7f772fbd513ff81cdae24305f87b4e376",
+        "main_28_tex_identical": true,
+        "main_972_decoded_page_streams_and_mediabox_equal": true,
+        "not_full_render_equivalence": true
+      },
+      "opinions": "MAINTAINER_REPORTED_APPROVED; ORIGINALS_NOT_YET_ARCHIVED",
+      "ci": {
+        "push_workflows": 16,
+        "integration_run": 53211508423,
+        "integration_pass": 42,
+        "release_run": 53211508415,
+        "release_pass": 38,
+        "pkgcheck": "4.1.3 PASS",
+        "pdfa": 28,
+        "pages": 972,
+        "api_ids": 72
+      },
+      "distribution_artifact": {
+        "name": "abntexto-ufc-v3.1.0-distribution-53211508415",
+        "id": 18431258884,
+        "sha": "8c0ac82c5c3d2ceef1647604e14d0595c6fc2cdb85ce050ec7e3ee3982c65e86",
+        "size": 1643177,
+        "head": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+        "run": 53211508415
+      },
+      "certified_assets": [
+        {
+          "name": "abntexto-ufc-3.1.0.zip",
+          "sha256": "5a2e08755a8a9e55989205f8cb685c8e7f1262701c12269283115731597eaa97",
+          "bytes": 261647
+        },
+        {
+          "name": "abntexto-ufc-overleaf-3.1.0.zip",
+          "sha256": "1d33a14695d1a73eca9e57da9d10bb270f8b5d0e18ce6ec513ca9633ab837174",
+          "bytes": 706316
+        },
+        {
+          "name": "abntexto-ufc-template-3.1.0.zip",
+          "sha256": "d74d95e0cf1e4f377b51cddbd966ccf167da7431deadc4de46b6a423838773fb",
+          "bytes": 679446
+        },
+        {
+          "name": "SHA256SUMS",
+          "sha256": "bb4025369f72178e2dee04aa38486957eacb0d87920b00168265791236811b72",
+          "bytes": 285
+        }
+      ],
+      "release_artifacts": [
+        {
+          "name": "abntexto-ufc-v3.1.0-canonical-reference-53211508415",
+          "id": 18432145504,
+          "sha": "e825ba8e687c21b107ef3586990de1427fb0e35b14bf47c456717037d5acdcfb",
+          "size": 362688,
+          "head": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+          "run": 53211508415
+        },
+        {
+          "name": "abntexto-ufc-v3.1.0-review-pairs-53211508415",
+          "id": 18432065694,
+          "sha": "26f61996fafd09c05a71396dbc46d8144f186206b71d7761e92d5f41c8bfc041",
+          "size": 1996115,
+          "head": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+          "run": 53211508415
+        },
+        {
+          "name": "abntexto-ufc-v3.1.0-distribution-53211508415",
+          "id": 18431258884,
+          "sha": "8c0ac82c5c3d2ceef1647604e14d0595c6fc2cdb85ce050ec7e3ee3982c65e86",
+          "size": 1643177,
+          "head": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+          "run": 53211508415
+        },
+        {
+          "name": "linux-release-validation-53211508415",
+          "id": 18430843950,
+          "sha": "36b315c91042a13e8274b703d49f33a6fa105b44ef97f95acd44a0ff4aa0ce1b",
+          "size": 1642657,
+          "head": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+          "run": 53211508415
+        }
+      ],
+      "evidence_sha256": {
+        "UFC13-main-release-closure-receipt.json": "78f2951b4ff19b9f639105a42eae69cab6c82430e2525c451fd7bf4df5ead27b",
+        "UFC13-main-release-pair-author-audit.json": "d5ed2dfcdc13a1f5801b020f32f99877c55a244972bf006a89befa033330b11d",
+        "R07-to-UFC13-main-page-content-differential.json": "3779c749de83e816afaec0443ffc062efd36c7bc7fb358389e54207489999bf0",
+        "independent-ci-evidence-audit.json": "3dbc2eeb7645c770ff5fd79cd9c7a1987fd12e3c931d9d86360fd0c694a8727f",
+        "UFC13-main-metadata-independent-audit.json": "742d5a9a9722964944eb31702873601c557c055b4c452881c6b066d7edd0d4d8",
+        "artifact-index-53211508415.json": "ab89b1a525ace92d347a328e7fedc2ef48bd7e8c6e7ed780fd7f5dfd1b9c14e7",
+        "artifact-index-53211508423.json": "406133da1adbd4d11ac918da14664438106b2e075e516eecbf94b8fc775733ac"
+      },
+      "github_release_state": "NOT_CREATED",
+      "ctan_state": "NOT_SUBMITTED"
+    }
   }
 }
