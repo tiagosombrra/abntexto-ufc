@@ -1,5 +1,10 @@
 # Convergência normativa e visual dos PDFs — gate da v3.1.0
 
+## UFC-16 — estado corrente em 02/01/2027
+
+A [v3.1.0](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0) foi publicada às 10h38 (Fortaleza), fonte `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` e quatro ativos íntegros. UFC-15 encerrada; UFC-16 reconcilia metadados e saneia issues/PRs antigos, preservando pendências reais. CTAN permanece na versão 3.0.5 confirmada; submissão 3.1.0 não autorizada. Originais dos pareceres ainda não arquivados; não alegar homologação institucional. Os checkpoints anteriores abaixo são históricos; a fonte e os ativos da release são imutáveis.
+
+
 Documento versionado do plano; [issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) acompanha progresso e recibos. Manter este plano, o mapa de manutenção e as issues sincronizados quando houver avanço material.
 
 **Decisão do mantenedor, 2026-11-26:** antes de publicar a v3.1.0, alinhar os PDFs aos modelos Word oficiais da UFC e às dez NBRs informadas pela Biblioteca. A equivalência do preenchimento dos documentos é obrigatória: substituir/reorganizar o texto, os metadados, os exemplos, as figuras/quadros/tabelas e as referências dos templates mantidos, não apenas corrigir a classe ou produzir fixtures de teste. O PDF final é a evidência central. Este plano complementa e altera a prioridade de #489/#488; #359, #555 e #507 devem apontar para ele. Nenhum aceite/publicação é autorizado.

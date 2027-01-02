@@ -1,6 +1,6 @@
-# Exemplos mínimos executáveis — v3.1.0 em desenvolvimento
+# Exemplos mínimos executáveis — v3.1.0
 
-Este conjunto contém quatro **fontes TeX autocontidas**, com o perfil de projeto de pesquisa, uma por idioma. Os arquivos são exclusivamente exemplos didáticos da linha v3.1.0 **não publicada**; não são documentos homologados pela UFC/ABNT nem fazem parte dos bundles públicos v3.0.5.
+Este conjunto contém quatro **fontes TeX autocontidas**, com o perfil de projeto de pesquisa, uma por idioma. São exemplos didáticos da v3.1.0, não documentos homologados pela UFC/ABNT. Os ZIPs publicados e os recibos de CI são evidências distintas.
 
 | Idioma | Fonte | `document-language` | `DocumentMetadata.lang` |
 |---|---|---|---|

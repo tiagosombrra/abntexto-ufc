@@ -18,7 +18,7 @@ if str(TESTS_DIR) not in sys.path:
 
 from path_resolver import ROOT  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
-from release_freeze_contract import validate_candidate, validate_frozen_source  # noqa: E402
+from release_freeze_contract import validate_candidate, validate_frozen_source, validate_published, validate_published_source  # noqa: E402
 MARKER = ROOT / "release" / "v3-release-candidate.json"
 CITATION = ROOT / "CITATION.cff"
 CLASS = ROOT / "abntexto-ufc.cls"
@@ -88,18 +88,23 @@ def main() -> int:
 
     active_line = marker.get("active_development_line")
     if active_line is None:
-        if published_version != "3.0.5" or marker.get("publication_state") != "PUBLISHED":
-            return fail("steady state requires published 3.0.5 source and release receipt")
-        if class_version != published_version:
-            return fail("steady-state class version must match the latest published release")
-        if make_version != published_version:
-            return fail("steady-state Makefile VERSION must match the latest published release")
-        if marker.get("candidate_sha") != "30ff9b7bc777db28584fce7e96930e748ee1a661":
-            return fail("steady-state must preserve the certified v3.0.5 source")
-        if marker.get("freeze_receipt", {}).get("maintainer_acceptance") != "ACCEPT":
-            return fail("steady-state must preserve explicit maintainer acceptance")
-        if marker.get("published_release", {}).get("annotated_tag_object_sha") != "a3648d5b1ff572f502bb25ef11dc534df7a664d4":
-            return fail("published steady-state requires exact annotated tag identity")
+        try:
+            validate_published(marker)
+            validate_published_source()
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return fail(str(exc))
+        if class_version != published_version or make_version != published_version:
+            return fail("class and Makefile must match published release")
+        if re.findall(r"(?m)^3\.1\.0(?: — .*)?$", CHANGELOG.read_text(encoding="utf-8")) != ["3.1.0"]:
+            return fail("published source changelog identity changed")
+        readme = CTAN_README.read_text(encoding="utf-8")
+        if not re.search(r"(?m)^Version:\s*3\.1\.0\s*$", readme) or "Actual publication and acceptance are recorded separately" not in readme:
+            return fail("CTAN source readiness must remain distinct from external status")
+        if re.findall(r"(?m)^Release status:\s*(.+?)\s*$", readme) != ["Prepared for publication"]:
+            return fail("immutable CTAN source preparation changed")
+        manual = CTAN_MANUAL.read_text(encoding="utf-8")
+        if r"\newcommand{\version}{3.1.0}" not in manual or r"\texttt{abntexto-ufc-3.1.0.zip}" not in manual:
+            return fail("immutable CTAN manual source identity changed")
     elif active_line == "3.1.0":
         try:
             prepared = validate_candidate(marker)
@@ -211,7 +216,7 @@ def main() -> int:
     if "Release issue #353 is completed and closed" not in release_state:
         return fail("RELEASE-STATE.md must record issue #353 as completed and closed")
     if active_line is None:
-        for token in ("`v3.0.5`", "`PUBLISHED`", "410584912", "2026-10-12T12:42:11Z", "30ff9b7bc777db28584fce7e96930e748ee1a661", "issue #475", "CTAN"):
+        for token in ("`v3.1.0`", "`PUBLISHED`", "507655586", "2027-01-02T13:38:24Z", "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666", "NOT_SUBMITTED", "CTAN"):
             if token not in release_state:
                 return fail(f"RELEASE-STATE.md is missing publication receipt token: {token}")
     else:

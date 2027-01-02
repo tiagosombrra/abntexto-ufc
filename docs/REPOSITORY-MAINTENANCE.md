@@ -1,5 +1,10 @@
 # Repository maintenance roadmap
 
+## UFC-16 — estado corrente em 02/01/2027
+
+A [v3.1.0](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0) foi publicada às 10h38 (Fortaleza), fonte `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` e quatro ativos íntegros. UFC-15 encerrada; UFC-16 reconcilia metadados e saneia issues/PRs antigos, preservando pendências reais. CTAN permanece na versão 3.0.5 confirmada; submissão 3.1.0 não autorizada. Originais dos pareceres ainda não arquivados; não alegar homologação institucional. Os checkpoints anteriores abaixo são históricos; a fonte e os ativos da release são imutáveis.
+
+
 This document is the current durable map for repository-wide maintenance and organization work. The authoritative tracking issue is #359.
 
 It does not redefine release state. Publication and development-line facts remain owned by `release/v3-release-candidate.json` and `docs/RELEASE-STATE.md`.

@@ -6,15 +6,15 @@ A classe concentra decisões de apresentação, mas o autor continua responsáve
 
 ## Antes de começar: escolha a distribuição correta
 
-A versão **v3.0.5** é a última publicada no [GitHub Releases](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.0.5) e no CTAN. A **v3.1.0 permanece em desenvolvimento**; configurações multilíngues e a correção de listagens aninhadas descritas neste guia referem-se ao código de desenvolvimento, não aos bundles publicados.
+A versão **v3.1.0** é a última publicada no [GitHub Releases](https://github.com/tiagosombrra/abntexto-ufc/releases/tag/v3.1.0). A última versão confirmada no CTAN continua sendo a **v3.0.5**; a v3.1.0 não foi submetida.
 
 | Ambiente | O que usar | Primeira ação |
 | --- | --- | --- |
-| Overleaf | `abntexto-ufc-overleaf-3.0.5.zip` | Importar como novo projeto e editar `main.tex` |
-| TeX Live local | `abntexto-ufc-template-3.0.5.zip` | Extrair preservando diretórios, verificar dependências e compilar `main.tex` |
+| Overleaf | `abntexto-ufc-overleaf-3.1.0.zip` | Importar como novo projeto e editar `main.tex` |
+| TeX Live local | `abntexto-ufc-template-3.1.0.zip` | Extrair preservando diretórios, verificar dependências e compilar `main.tex` |
 | Autor que testa a v3.1.0 | `main` do repositório | Isolar do trabalho de entrega, executar testes e conferir resultados |
 
-O pacote CTAN é a distribuição da classe e **não** equivale a um projeto TCC pronto para editar. Evite combinar arquivos da v3.0.5 com componentes da `main` na mesma compilação.
+O pacote CTAN é a distribuição da classe e **não** equivale a um projeto TCC pronto para editar. Evite combinar arquivos de versões diferentes na mesma compilação.
 
 ### Quatro exemplos TeX mínimos (somente v3.1.0)
 
@@ -47,7 +47,7 @@ Toda configuração pública da classe parte de:
 
 O tutorial mantém apenas os campos mais comuns visíveis no `main.tex`. Chaves especializadas continuam documentadas na referência de comandos.
 
-### Idiomas e textos gerados pela classe (v3.1.0 em desenvolvimento)
+### Idiomas e textos gerados pela classe (v3.1.0)
 
 Existem duas opções independentes: `labels-language=pt|en|es|fr` traduz somente os **nove títulos pré-textuais**; `document-language=pt|en|es|fr`, quando explicitamente configurada, seleciona o idioma principal Babel, as versões de resumo e **37 chaves de texto institucional/legendas no catálogo atual da classe** (natureza, banca, orientador, datas, fontes/notas, referências, glossário, apêndices e anexos). Sem escolha explícita de `labels-language`, os nove títulos acompanham `document-language`. Sem `document-language`, o legado continua em português.
 
@@ -66,7 +66,7 @@ Exemplo de configuração:
 
 Os comandos legados `\ufcPrintSummary` e `\ufcPrintAbstract` continuam produzindo títulos fixos em português e inglês; os novos comandos multilíngues devem ser usados para outros idiomas. Dentro de `\ufcPrintSummaryInLanguage{idioma}{arquivo}` (incluindo o par `\ufcPrintRequiredSummaries`), os auxiliares legados `\ufcSummaryKeywords` e `\keywords` agora geram o rótulo de palavras-chave do **idioma desse resumo**, mesmo quando diferente do idioma principal. Fora do fluxo multilíngue, os auxiliares legados permanecem PT/EN. A tradução das frases **automáticas** não traduz os nomes oficiais de instituições, programas ou titulações, nem conteúdo do autor, referências de dependências ou metadados PDF. Os textos institucionais estrangeiros são descritivos e exigem revisão pela autoridade competente. Veja [a cobertura](INTERNATIONALIZATION-COVERAGE.md) e [a auditoria](I18N-AUDIT-2026-10-23.md).
 
-### Revisão prática do idioma e do PDF (v3.1.0 em desenvolvimento)
+### Revisão prática do idioma e do PDF (v3.1.0)
 
 O idioma de composição, os títulos automáticos e a declaração de idioma do PDF são **três superfícies distintas**. Use este quadro para preparar o preâmbulo:
 
@@ -120,7 +120,7 @@ Perfis controlam metadados, natureza do trabalho e elementos aplicáveis. Não a
 
 Nos perfis de projeto de pesquisa, a capa é opcional no contrato da NBR 15287:2025 adotado pelo projeto e a folha de rosto é obrigatória. Quando uma capa institucional UFC é produzida, o projeto usa o brasão por padrão como política de apresentação institucional. `coat-of-arms=false` permanece disponível para submissões sem marca ou processos cegos.
 
-### Validação por tipo de documento (v3.1.0 em desenvolvimento)
+### Validação por tipo de documento (v3.1.0)
 
 Os validadores agora distinguem o **tipo de documento** (os sete valores da chave `type`) do **modo de validação** (`strict`, `portable` ou `accessibility`). Selecione sempre o tipo correspondente ao PDF; não confunda `--profile` (rigor/capacidade do validador) com `--document-type` (contrato de estrutura). Por compatibilidade, a seleção inicial é `undergraduate-capstone`.
 

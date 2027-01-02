@@ -35,7 +35,7 @@ python3 tools/normative_catalog.py --emit-web validator/normative-catalog.js
 
 Do not edit the generated module manually. `tests/checks/validator/validator_source.py` regenerates it independently and requires byte-for-byte identity, validates JavaScript syntax and fails if any relative browser import is missing.
 
-## Idioma da interface (pt-BR) — v3.1.0 em desenvolvimento
+## Idioma da interface (pt-BR) — v3.1.0
 
 O site principal e o Web/Lite usam **português brasileiro** por padrão (`<html lang="pt-BR">`). Títulos, identificação dos sete perfis, três modos de validação, ações, filtros, contadores, resultado visual e legendas de situação aparecem em português. Os rótulos visuais são `Aprovado`, `Falha`, `Aviso`, `Revisão manual` e `Não aplicável`; o resultado geral diferencia aprovação com ressalvas de uma certificação normativa integral.
 
