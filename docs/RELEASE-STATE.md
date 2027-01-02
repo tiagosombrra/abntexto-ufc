@@ -34,7 +34,13 @@ Retained original distribution artifact `11670527758`; archive ZIP SHA256 `ed4eb
 
 ## v3.1.0 development — not published
 
-### Current v3.1.0 candidate freeze (2027-01-02)
+### UFC-15 GitHub publication authorization (2027-01-02)
+
+The maintainer explicitly authorized GitHub publication on 2027-01-02, including the protected authorization-control PR, full pre/postmerge CI, annotated tag and upload of the exact four original certified assets. UFC-14 PR #634 merged at `59167527aeddbb8d5831c097ef109ef8ea12b6d6`; [Static](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53289542068), [integration](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53289542088), [release](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53289542057), [R5](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53289542053), [runtime](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53289542047) all passed. The independently audited 25 archives establish control certification; they are not replacement release assets.
+
+The nested marker now records authorization, **not actual publication**. The four immutable original assets from artifact 18431258884 and source `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` remain the only permitted GitHub publication bytes/target. Create no tag or release until this authorization control passes protected merge and postmerge checks. Verify annotated tag target, draft asset identities, server digests, sizes and final publication. Keep v3.0.5 history intact. CTAN v3.1.0 remains not submitted and unauthorized; reconcile published-state metadata and public website after verified publication.
+
+### Historical v3.1.0 candidate freeze (2027-01-02)
 
 The maintainer authorized the UFC-14 freeze-control transition, not publication. Exact protected-merge source `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` (tree `85b1ad4c048f0499601323bd365a6ffe0bb14296`) passed all 16 main push workflows. [Linux integration](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53211508423) complete 42 PASS; [release](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53211508415) complete 38 PASS; zero failures/skips, pkgcheck 4.1.3. 28 PDF/A-2b outputs, 972 pages and 72 API proofs verified. The maintainer accepted the R07 visual set on 2027-01-01; the 28 TeX sources, 972 decoded page streams and MediaBoxes match the final candidate (not a new raster comparison). Opinions were reported approved by the maintainer; originals have not been archived, so no official UFC endorsement is claimed.
 

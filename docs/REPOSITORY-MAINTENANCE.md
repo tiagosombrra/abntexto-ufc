@@ -4,6 +4,10 @@ This document is the current durable map for repository-wide maintenance and org
 
 It does not redefine release state. Publication and development-line facts remain owned by `release/v3-release-candidate.json` and `docs/RELEASE-STATE.md`.
 
+## UFC-15 publication-control checkpoint (2027-01-02)
+
+UFC-14 postmerge passed all five workflows. Maintainer authorized the GitHub publication transition for the exact frozen source and four original assets; this is not a published-state receipt. Protect the v3.0.5 history, retain the source-index guard and require protected authorization-control certification before tag and release. CTAN is not authorized. Following verified publication, reconcile release/site metadata and audit stale remote issues and PRs against actual evidence, preserving unresolved work and historical records.
+
 ## UFC-14 freeze-control checkpoint (2027-01-02)
 
 Protected PR #633 merged; exact main source `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` passed all 16 push workflows, including full integration and release. UFC-14 freezes the certified source and four original assets with publication unauthorized. Review and certify this control PR separately; do not rebuild certified release bytes. See [release state](RELEASE-STATE.md) and [UFC conformance plan](UFC-CONFORMANCE-PLAN.md). Subsequent dated entries are historical checkpoints.
