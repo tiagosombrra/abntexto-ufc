@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ if str(TESTS_DIR) not in sys.path:
     sys.path.insert(0, str(TESTS_DIR))
 
 from path_resolver import ROOT  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from release_freeze_contract import validate_candidate, validate_frozen_source, selftest  # noqa: E402
 HISTORICAL_STATE = ROOT / "release" / "history" / "v3" / "v3-roadmap.json"
 HISTORICAL_V302 = ROOT / "release" / "history" / "v3" / "v3.0.2-release-candidate.json"
 HISTORICAL_V303 = ROOT / "release" / "history" / "v3" / "v3.0.3-release-candidate.json"
@@ -149,23 +152,17 @@ def main() -> int:
     if active_line not in (None, "3.1.0"):
         return fail("only separately authorized v3.1.0 is permitted after v3.0.5 publication")
     if active_line == "3.1.0":
-        next_candidate = marker.get("next_development_candidate")
-        expected_next = {
-            "version": "3.1.0",
-            "tracking_issue": 489,
-            "parent_roadmap_issue": 488,
-            "entry_main_sha": "020ed29054445003273130fc96a9ab3261ff0803",
-            "candidate_state": "UNRELEASED",
-            "publication_authorized": False,
-            "maintainer_visual_acceptance": False,
-        }
-        if not isinstance(next_candidate, dict):
-            return fail("v3.1.0 requires an independent unreleased development receipt")
-        if next_candidate.get("current_change") not in ("development-line-open", "release-source-metadata-preparation"):
-            return fail("unknown v3.1.0 candidate source preparation step")
-        for key, value in expected_next.items():
-            if next_candidate.get(key) != value:
-                return fail(f"v3.1.0 candidate identity/authorization mismatch: {key}")
+        try:
+            validate_candidate(marker)
+            validate_frozen_source(marker)
+            if marker["next_development_candidate"]["candidate_state"] == "FROZEN":
+                print(
+                    "V310-FREEZE-EVIDENCE status=PASS candidate_state=FROZEN "
+                    f"source_sha={marker['next_development_candidate']['freeze_receipt']['source_sha']} "
+                    f"publication_authorized=false negative_controls={selftest(marker)}"
+                )
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return fail(str(exc))
     elif marker.get("next_development_candidate") is not None:
         return fail("next development candidate requires active v3.1.0 line")
     if marker.get("tracking_issue") != 475:

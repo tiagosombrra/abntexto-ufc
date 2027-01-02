@@ -23,12 +23,12 @@ Priority on disagreement: **current Git/GitHub facts > machine release receipt >
 | GitHub Release ID | `410584912` |
 | Canonical branch | `main`; resolve SHA dynamically |
 | Repository lifecycle | GitHub v3.0.5 `PUBLISHED` and fully certified on main `70398eb3a462e137433e217f0864da7d96ac4b44`; CTAN v3.0.5 `PUBLISHED/ACCEPTED` on the main CTAN server, 2026-10-13, verified by maintainer email and official catalogue, tracked in issue #484 |
-| Active development line | `v3.1.0` — selected under issue #489, `UNRELEASED`; no release approval or authority to publish |
+| Active development line | `v3.1.0` — selected under issue #489, `FROZEN`; publication not authorized |
 | Completed GitHub release-control | issue #475 / PR #483; metadata correction issue #369 completed; source issue #471 / PR #472 historical |
 | Completed v3.0.4 release issue | issue #353 |
 | CTAN follow-up | issue #484 — v3.0.5 `PUBLISHED/ACCEPTED` (official CTAN team installation confirmation dated 2026-10-13 and catalogue listing Version 3.0.5; mirror propagation and announcement not independently confirmed), exact canonical GitHub asset ID `633747960` SHA256 `b57e2f4f17d5a707e93a30f5fe701f0f14606fc39c01d6f09b6e8a3781e652e8`; issue #356 is completed historical v3.0.4 |
 | Repository maintenance roadmap | issue #359 — active; current map in `docs/REPOSITORY-MAINTENANCE.md` |
-| Selected next development line | v3.1.0 UNRELEASED (#489), v3.0.5 GitHub/CTAN receipts immutable, no inherited release approval |
+| Selected next development line | v3.1.0 FROZEN (#489), v3.0.5 GitHub/CTAN receipts immutable, no inherited release approval |
 | Workflow lifecycle | Static Contract, Linux Integration, Linux Release Check and Pages are permanent distinct workflows |
 | Branch hygiene | `main` plus only active short-lived PR branches; merged heads auto-delete |
 
@@ -36,13 +36,13 @@ Publication-state PR #483 was squash merged as `70398eb3a462e137433e217f0864da7d
 
 Published version tags/releases and their assets must never be rewritten, retargeted or rebuilt. The independent v3.1.0 branch identifies unreleased code in Makefile/class/CTAN draft source while CITATION.cff correctly stays at latest published v3.0.5. Do not inherit human acceptance from older sources. Any future runtime/public-API change belongs to a newly selected unreleased development line.
 
-The current technical checkpoint, maintainer decisions and remaining exact-source/documentary gates are recorded in the linked UFC plan. R07 passed all 22 PR workflows; a green PR is not publication, and institutional endorsement requires its own evidence. Preserve the history and the UNRELEASED machine marker until the exact protected-merge candidate and separate release authorization are verified.
+The current technical checkpoint, maintainer decisions and remaining exact-source/documentary gates are recorded in the linked UFC plan. R07 passed all 22 PR workflows; a green PR is not publication, and institutional endorsement requires its own evidence. Preserve the frozen source and the publication lock until separate publication authorization and exact control-plane certification.
 
 ## Active and historical authority
 
 ### UFC convergence (#629) — current checkpoint 2027-01-01
 
-The maintainer requires the final rendered PDF to converge with the three official UFC Word models and the ten listed ABNT standards before release. Follow [the UFC convergence plan](docs/UFC-CONFORMANCE-PLAN.md) and [issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) before continuing release preparation. The earlier tutorial-content contract below is a historical/current baseline to be explicitly reconciled in UFC-02: changing the **actual maintained template content**, not only test fixtures, is mandatory. Preserve an exact-content private comparison corpus (original text, metadata, images, tables, references and other applicable elements); publish full institutional material only with permission. Never commit licensed standards, proprietary fonts, original third-party Word/PDF binaries or generated PDFs. Do not silently weaken the 15–35-page tutorial gate or public API: review and change the contract together with the actual content and distribution tests where necessary. Preserve existing scoped proofs; no historical approval or green CI implies UFC acceptance. Begin with Portuguese three-model equivalence, then seven profiles/four languages and final exact-source review. v3.1.0 remains UNRELEASED and publication_authorized=false. Do not merge concurrent branches or alter release metadata solely to enact this plan.
+The maintainer requires the final rendered PDF to converge with the three official UFC Word models and the ten listed ABNT standards before release. Follow [the UFC convergence plan](docs/UFC-CONFORMANCE-PLAN.md) and [issue #629](https://github.com/tiagosombrra/abntexto-ufc/issues/629) before continuing release preparation. The earlier tutorial-content contract below is a historical/current baseline to be explicitly reconciled in UFC-02: changing the **actual maintained template content**, not only test fixtures, is mandatory. Preserve an exact-content private comparison corpus (original text, metadata, images, tables, references and other applicable elements); publish full institutional material only with permission. Never commit licensed standards, proprietary fonts, original third-party Word/PDF binaries or generated PDFs. Do not silently weaken the 15–35-page tutorial gate or public API: review and change the contract together with the actual content and distribution tests where necessary. Preserve existing scoped proofs; no historical approval or green CI implies UFC acceptance. Begin with Portuguese three-model equivalence, then seven profiles/four languages and final exact-source review. v3.1.0 is FROZEN and publication_authorized=false. Do not merge concurrent branches or alter release metadata solely to enact this plan.
 
 Current authority consists of:
 
@@ -157,7 +157,7 @@ If a required fact cannot be established from current Git state, active machine 
 
 ## Historical v3.0.5 prepublication decisions — nonoperative today
 
-The following dated Phase 10D entries reproduce original decision and CI evidence *before* v3.0.5 publication. They intentionally contain once-true phrases such as `UNPUBLISHED`, `NOT_FROZEN`, or “next gate”; **none overrides** the current `PUBLISHED/ACCEPTED` v3.0.5 table above, the live machine marker, or the independent v3.1.0 `UNRELEASED` publication prohibition. Do not execute historical tag/upload instructions a second time.
+The following dated Phase 10D entries reproduce original decision and CI evidence *before* v3.0.5 publication. They intentionally contain once-true phrases such as `UNPUBLISHED`, `NOT_FROZEN`, or “next gate”; **none overrides** the current `PUBLISHED/ACCEPTED` v3.0.5 table above, the live machine marker, or the independent v3.1.0 publication prohibition. Do not execute historical tag/upload instructions a second time.
 
 ## v3.0.5 explicit maintainer ACCEPT receipt
 

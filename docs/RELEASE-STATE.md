@@ -17,7 +17,7 @@ This file is the durable human-readable release-state authority for the reposito
 | Four GitHub assets | Uploaded, server SHA256 and sizes verified; immutable |
 | CTAN v3.0.5 | `PUBLISHED/ACCEPTED` — installed on CTAN main server 2026-10-13 and official catalogue lists 3.0.5, evidence issue #484 comment `6149595933` |
 | Last confirmed CTAN release | `v3.0.5`, accepted/published 2026-10-13, issue #484; v3.0.4 remains the previous published release (#356) |
-| Active development line | `v3.1.0` — UNRELEASED; selected under issue #489, without transferring v3.0.5 release acceptance |
+| Active development line | `v3.1.0` — FROZEN; selected under issue #489, without transferring v3.0.5 release acceptance |
 
 The annotated Git tag resolves to exactly the certified release-source commit `30ff9b7bc777db28584fce7e96930e748ee1a661` (tree `4b2a64e5c318ef761d84364877000086d51f1664`), **not** to any later `main` control or documentation commit. Published v3.0.4 source, tag, assets and CTAN archive remain unchanged.
 
@@ -34,9 +34,11 @@ Retained original distribution artifact `11670527758`; archive ZIP SHA256 `ed4eb
 
 ## v3.1.0 development — not published
 
-### Current v3.1.0 candidate checkpoint (2027-01-01)
+### Current v3.1.0 candidate freeze (2027-01-02)
 
-PR [#633](https://github.com/tiagosombrra/abntexto-ufc/pull/633) R07 source `f5aebde7f772fbd513ff81cdae24305f87b4e376` passed all 22 PR workflows. [Release](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53183131626) complete 38 PASS 0 FAIL 0 SKIP and CTAN pkgcheck 4.1.3; [integration](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53183131478) complete 42 PASS 0 FAIL 0 SKIP. The maintainer accepted all R07 PDFs and reported that the independent/normative and institutional reviews were issued and approved on 2027-01-01; archive the original opinions and scope before claiming any official institutional acceptance. See [UFC convergence plan](UFC-CONFORMANCE-PLAN.md). The machine marker remains unchanged: UNRELEASED, publication_authorized=false, maintainer_visual_acceptance=false for the final release source until the protected merge and exact-source acceptance record are reconciled. No publication authority is inferred from the PR CI or the maintainer's editorial acceptance.
+The maintainer authorized the UFC-14 freeze-control transition, not publication. Exact protected-merge source `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` (tree `85b1ad4c048f0499601323bd365a6ffe0bb14296`) passed all 16 main push workflows. [Linux integration](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53211508423) complete 42 PASS; [release](https://github.com/tiagosombrra/abntexto-ufc/actions/runs/53211508415) complete 38 PASS; zero failures/skips, pkgcheck 4.1.3. 28 PDF/A-2b outputs, 972 pages and 72 API proofs verified. The maintainer accepted the R07 visual set on 2027-01-01; the 28 TeX sources, 972 decoded page streams and MediaBoxes match the final candidate (not a new raster comparison). Opinions were reported approved by the maintainer; originals have not been archived, so no official UFC endorsement is claimed.
+
+The exact four assets from distribution artifact 18431258884 are identified by SHA256 and size in the nested freeze receipt. Any later authorized tag must point to the source above, not the control commit. Preserve the original certified bytes; CI generated after freezing is control validation, not a substitute distribution. The control PR requires review, merge and postmerge CI; GitHub and CTAN publication remain separately unauthorized.
 
 ### Historical release prerequisite — institutional PDF convergence (2026-11-26)
 

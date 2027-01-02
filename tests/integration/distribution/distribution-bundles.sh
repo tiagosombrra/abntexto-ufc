@@ -338,15 +338,10 @@ with zipfile.ZipFile(zip_path) as zf:
         example = extract_pdf("abntexto-ufc-example.pdf").upper()
         if version == "3.1.0":
             marker = json.loads(Path("release/v3-release-candidate.json").read_text(encoding="utf-8"))
-            candidate = marker.get("next_development_candidate", {})
-            source_step = candidate.get("current_change")
-            if (candidate.get("version") != version
-                    or candidate.get("candidate_state") != "UNRELEASED"
-                    or candidate.get("publication_authorized") is not False
-                    or candidate.get("maintainer_visual_acceptance") is not False
-                    or source_step not in ("development-line-open", "release-source-metadata-preparation")):
-                raise SystemExit("CTAN PDF regression: unsupported candidate metadata state.")
-            prepared = source_step == "release-source-metadata-preparation"
+            sys.path.insert(0, str(Path("tools").resolve()))
+            from release_freeze_contract import validate_candidate, validate_frozen_source
+            prepared = validate_candidate(marker)
+            validate_frozen_source(marker)
             expected_source = (
                 r"\date{Version \version}" if prepared
                 else r"\date{Version \version\ --- development preview}"

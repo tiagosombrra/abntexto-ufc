@@ -4,6 +4,10 @@ This document is the current durable map for repository-wide maintenance and org
 
 It does not redefine release state. Publication and development-line facts remain owned by `release/v3-release-candidate.json` and `docs/RELEASE-STATE.md`.
 
+## UFC-14 freeze-control checkpoint (2027-01-02)
+
+Protected PR #633 merged; exact main source `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666` passed all 16 push workflows, including full integration and release. UFC-14 freezes the certified source and four original assets with publication unauthorized. Review and certify this control PR separately; do not rebuild certified release bytes. See [release state](RELEASE-STATE.md) and [UFC conformance plan](UFC-CONFORMANCE-PLAN.md). Subsequent dated entries are historical checkpoints.
+
 ## Current checkpoint — UFC convergence (2027-01-01)
 
 The [UFC conformance plan](UFC-CONFORMANCE-PLAN.md) is the current roadmap for [#629](https://github.com/tiagosombrra/abntexto-ufc/issues/629). R07 [#633](https://github.com/tiagosombrra/abntexto-ufc/pull/633), `f5aebde7f772fbd513ff81cdae24305f87b4e376`, passed 22 workflows, including complete Linux integration 42/42 and release 38/38, 28 PDF/A-2b outputs and 72 API proofs. The maintainer accepted the R07 PDF set and reported independent/institutional opinions approved on 2027-01-01; the opinions themselves must still be archived and their scope bound to the candidate. This is not independent evidence of official UFC endorsement. Preserve initial roadmap/checkpoints below as history. UFC-12 documentary closeout and protected merge/final-source certification are not yet complete.

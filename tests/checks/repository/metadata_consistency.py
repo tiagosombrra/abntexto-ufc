@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,8 @@ if str(TESTS_DIR) not in sys.path:
     sys.path.insert(0, str(TESTS_DIR))
 
 from path_resolver import ROOT  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from release_freeze_contract import validate_candidate, validate_frozen_source  # noqa: E402
 MARKER = ROOT / "release" / "v3-release-candidate.json"
 CITATION = ROOT / "CITATION.cff"
 CLASS = ROOT / "abntexto-ufc.cls"
@@ -98,17 +101,13 @@ def main() -> int:
         if marker.get("published_release", {}).get("annotated_tag_object_sha") != "a3648d5b1ff572f502bb25ef11dc534df7a664d4":
             return fail("published steady-state requires exact annotated tag identity")
     elif active_line == "3.1.0":
-        nxt = marker.get("next_development_candidate")
-        if not isinstance(nxt, dict) or nxt.get("version") != "3.1.0" or nxt.get("candidate_state") != "UNRELEASED":
-            return fail("active v3.1.0 must carry an independent UNRELEASED candidate")
-        if nxt.get("publication_authorized") is not False or nxt.get("maintainer_visual_acceptance") is not False:
-            return fail("v3.1.0 may not inherit past release acceptance")
+        try:
+            prepared = validate_candidate(marker)
+            validate_frozen_source(marker)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return fail(str(exc))
         if class_version != "3.1.0" or make_version != "3.1.0":
             return fail("v3.1.0 class and Makefile identities must agree")
-        source_step = nxt.get("current_change")
-        if source_step not in ("development-line-open", "release-source-metadata-preparation"):
-            return fail("unknown v3.1.0 candidate source preparation step")
-        prepared = source_step == "release-source-metadata-preparation"
         changelog = CHANGELOG.read_text(encoding="utf-8")
         expected_heading = "3.1.0" if prepared else "3.1.0 — Unreleased"
         if re.findall(r"(?m)^3\.1\.0(?: — .*)?$", changelog) != [expected_heading]:
