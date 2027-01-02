@@ -193,9 +193,9 @@
     "entry_main_sha": "020ed29054445003273130fc96a9ab3261ff0803",
     "current_change": "release-control-freeze",
     "candidate_state": "FROZEN",
-    "publication_authorized": false,
+    "publication_authorized": true,
     "maintainer_visual_acceptance": true,
-    "notes": "Exact v3.1.0 source frozen by maintainer decision; publication remains unauthorized. Published v3.0.5 history is immutable.",
+    "notes": "Maintainer explicitly authorized GitHub publication of the exact frozen v3.1.0 source and original certified assets on 2027-01-02; tag and release remain not created until protected control certification. CTAN remains separately unauthorized.",
     "freeze_receipt": {
       "source_sha": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
       "tree_sha": "85b1ad4c048f0499601323bd365a6ffe0bb14296",
@@ -296,6 +296,34 @@
       },
       "github_release_state": "NOT_CREATED",
       "ctan_state": "NOT_SUBMITTED"
+    },
+    "github_publication_authorization": {
+      "decision": "GITHUB_PUBLICATION_APPROVED",
+      "date": "2027-01-02",
+      "scope": "GitHub release only; protected authorization control and complete pre/postmerge CI before publication; no CTAN submission",
+      "source_sha": "6ce8000ffcd0c1821fcf71d34fd88dd8d673e666",
+      "distribution_artifact_id": 18431258884,
+      "freeze_control_main_sha": "59167527aeddbb8d5831c097ef109ef8ea12b6d6",
+      "freeze_control_pr": 634,
+      "freeze_control_ci": {
+        "static": 53289542068,
+        "integration": 53289542088,
+        "release": 53289542057,
+        "r5": 53289542053,
+        "runtime": 53289542047,
+        "all_passed": true,
+        "integration_pass": 42,
+        "release_pass": 38
+      },
+      "evidence_sha256": {
+        "verified-jobs.json": "867c62e0f53ac0282c070e0235b10d3a6a2b8671e1fcf64595b4d65258e534c6",
+        "artifact-index.json": "b1bf6b983549fdd3a43e1d496025f1d5f070673d93bf9e32b4b5c1337d844727",
+        "UFC14-control-release-closure-receipt.json": "5dc6557d30f14071a570ba9d5baa1184774b38b6fc83800cd1f19f73d4a09d36",
+        "UFC14-control-release-pair-author-audit.json": "8f6062ddfbdf35c9321f8ef1e5691f2463f2ec9835348713441ac596d28ce5bb",
+        "independent-ci-evidence-audit.json": "e005a07de0b7b1eb09429df6abef00c1e7d2d881ce1ad0b41d8cd6666b400e88",
+        "UFC13-to-UFC14-main-page-content-differential.json": "e52514f3251899ce63b1e926e683e6cd6fa3c0c6e1ea1a19f070b7f8723aa7f2"
+      },
+      "ctan_authorized": false
     }
   }
 }

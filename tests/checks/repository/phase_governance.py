@@ -159,7 +159,8 @@ def main() -> int:
                 print(
                     "V310-FREEZE-EVIDENCE status=PASS candidate_state=FROZEN "
                     f"source_sha={marker['next_development_candidate']['freeze_receipt']['source_sha']} "
-                    f"publication_authorized=false negative_controls={selftest(marker)}"
+                    f"publication_authorized={str(marker['next_development_candidate']['publication_authorized']).lower()} "
+                    f"negative_controls={selftest(marker)}"
                 )
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             return fail(str(exc))

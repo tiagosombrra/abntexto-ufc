@@ -121,7 +121,9 @@ def negative_controls(payload: dict, marker: dict, site: str) -> int:
 
     def unauthorized_release():
         copy_marker = copy.deepcopy(marker)
-        copy_marker["next_development_candidate"]["publication_authorized"] = True
+        candidate = copy_marker["next_development_candidate"]
+        candidate["publication_authorized"] = True
+        candidate.pop("github_publication_authorization", None)
         audit_release(copy_marker, site)
     cases.append(unauthorized_release)
 

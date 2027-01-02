@@ -4,6 +4,10 @@ Documento versionado do plano; [issue #629](https://github.com/tiagosombrra/abnt
 
 **Decisão do mantenedor, 2026-11-26:** antes de publicar a v3.1.0, alinhar os PDFs aos modelos Word oficiais da UFC e às dez NBRs informadas pela Biblioteca. A equivalência do preenchimento dos documentos é obrigatória: substituir/reorganizar o texto, os metadados, os exemplos, as figuras/quadros/tabelas e as referências dos templates mantidos, não apenas corrigir a classe ou produzir fixtures de teste. O PDF final é a evidência central. Este plano complementa e altera a prioridade de #489/#488; #359, #555 e #507 devem apontar para ele. Nenhum aceite/publicação é autorizado.
 
+## UFC-15 — publicação GitHub autorizada em 02/01/2027
+
+UFC-14 concluída: PR #634, main `59167527aeddbb8d5831c097ef109ef8ea12b6d6`, cinco workflows aprovados, 42/42 integração, 38/38 release, 25 arquivos auditados, 28 PDFs/972 páginas e 72 APIs. Mantenedor autorizou publicação no GitHub da fonte congelada e dos quatro ativos originais. A autorização não registra publicação efetiva: certificar PR de controle e main, criar tag anotada na fonte `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666`, verificar os quatro ativos no servidor antes da publicação. CTAN permanece separado. Após a tag/publicação, reconciliar estado público e auditar issues, PRs e higiene remota sem alterar a versão publicada.
+
 ## UFC-13 e UFC-14 — checkpoint de 02/01/2027
 
 UFC-12 incorporada à main por merge protegido da PR #633. UFC-13 certificada no SHA exato `6ce8000ffcd0c1821fcf71d34fd88dd8d673e666`: 16 workflows aprovados, 42 testes de integração e 38 de release, 28 PDF/A, 972 páginas e 72 APIs. UFC-14 autorizada pelo mantenedor para congelamento formal e CI de controle, sem autorização de publicação. O recibo em [release/v3-release-candidate.json](../release/v3-release-candidate.json) fixa a fonte e os quatro ativos originais. O parecer informado como aprovado ainda requer arquivamento dos originais; não alegar homologação institucional. Os checkpoints seguintes são históricos.
